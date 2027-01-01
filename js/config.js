@@ -13,4 +13,8 @@ const CSL_CONFIG = {
   // Admin credentials (for demo - change in production)
   ADMIN_USERNAME: 'admin',
   ADMIN_PASSWORD: 'admin123',
+
+  // Google Apps Script Web App URL (set this in the Add Word modal, or here)
+  // Example: 'https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec'
+  GOOGLE_SHEETS_API_URL: '',
 };

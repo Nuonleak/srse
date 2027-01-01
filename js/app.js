@@ -2089,6 +2089,40 @@
       showToast('មិនអាចអត់ទូទាតុង API', err.message || 'Network error');
     });
 
+    // --- Sync edited word to Google Sheets (PC <-> phone cloud sync) ---
+    const sheetsUrl = CSL_CONFIG.GOOGLE_SHEETS_API_URL || localStorage.getItem('csl_sheets_api_url');
+    if (sheetsUrl) {
+      fetch(sheetsUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: word.id,
+          wordKh: word.wordKh,
+          wordEn: word.wordEn,
+          phonetic: word.phonetic,
+          category: word.category,
+          consonant: word.consonant,
+          youtubeUrl: word.youtubeUrl || word.videoUrl || '',
+          videoUrl: word.videoUrl || '',
+          drawingUrl: word.drawingUrl || word.driveImageUrl || '',
+          driveImageUrl: word.driveImageUrl || word.drawingUrl || '',
+          realImageUrl: word.realImageUrl || word.image || '',
+          image: word.image || word.realImageUrl || '',
+          description: word.description,
+          handshape: word.handshape,
+          location: word.location,
+          movement: word.movement,
+          facialExpression: word.facialExpression,
+          exampleKh: word.exampleKh,
+          exampleEn: word.exampleEn,
+          level: word.level,
+          popular: !!word.popular
+        })
+      }).catch(err => {
+        console.warn('Google Sheets edit sync failed:', err);
+      });
+    }
+
     // 5. Exit edit mode
     exitModalEditMode();
 
@@ -2915,10 +2949,97 @@
   }
 
   // --- INITIALIZATION ---
+  // --- Load signs from Google Sheets (cloud sync for PC <-> phone) ---
+  async function loadFromGoogleSheets(sheetsUrl) {
+    try {
+      const res = await fetch(sheetsUrl, {
+        method: 'GET',
+        headers: { 'Content-Type': 'application/json' }
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+
+      const items = Array.isArray(json) ? json : (json.data && Array.isArray(json.data) ? json.data : []);
+      if (items.length === 0) return;
+
+      const newSigns = [];
+      items.forEach(item => {
+        if (!item.wordKh && !item.wordEn) return;
+
+        const sign = {
+          id: item.id || `csl-sheet-${Date.now()}-${Math.random().toString(36).substr(2, 5)}`,
+          wordKh: item.wordKh || '',
+          wordEn: item.wordEn || '',
+          phonetic: item.phonetic || item.wordEn || '',
+          category: item.category || 'daily',
+          consonant: item.consonant || (item.wordKh ? item.wordKh.charAt(0) : 'ក'),
+          level: item.level || 'កម្រិតដំបូង (Beginner)',
+          popular: !!item.popular,
+          tags: item.tags || [item.wordKh, (item.wordEn || '').toLowerCase()].filter(Boolean),
+          handshape: item.handshape || 'បាតដៃលាតរាបស្មើ',
+          location: item.location || 'នៅពីមុខដើមទ្រូង',
+          movement: item.movement || 'រំកិលរលាស់ដៃទៅមុខ',
+          facialExpression: item.facialExpression || 'ទឹកមុខធម្មតា រាក់ទាក់',
+          description: item.description || `សញ្ញាសម្រាប់ពាក្យ "${item.wordKh}"`,
+          exampleKh: item.exampleKh || `ឧទាហរណ៍៖ ${item.wordKh}`,
+          exampleEn: item.exampleEn || `Example: ${item.wordEn}`,
+          related: item.related || [],
+          gestureType: item.gestureType || 'salute-wave',
+          youtubeUrl: item.youtubeUrl || '',
+          videoUrl: item.videoUrl || item.youtubeUrl || '',
+          videoPlaceholder: item.videoUrl || item.youtubeUrl || '',
+          drawingUrl: item.drawingUrl || item.driveImageUrl || '',
+          driveImageUrl: item.driveImageUrl || item.drawingUrl || '',
+          realImageUrl: item.realImageUrl || item.image || item.drawingUrl || '',
+          image: item.image || item.realImageUrl || item.drawingUrl || '',
+          fromDrive: !!item.drawingUrl,
+          fromSheets: true
+        };
+        newSigns.push(sign);
+      });
+
+      if (newSigns.length > 0) {
+        // Merge sheet signs into CSL_DICTIONARY (don't overwrite local custom words)
+        newSigns.forEach(sign => {
+          const existingIdx = CSL_DICTIONARY.findIndex(w => w.id === sign.id);
+          if (existingIdx === -1) {
+            CSL_DICTIONARY.unshift(sign);
+          }
+        });
+
+        // Also persist to localStorage so they work offline
+        try {
+          let stored = JSON.parse(localStorage.getItem('csl_custom_words') || '[]');
+          if (!Array.isArray(stored)) stored = [];
+          newSigns.forEach(sign => {
+            const idx = stored.findIndex(w => w.id === sign.id);
+            if (idx === -1) stored.unshift(sign);
+          });
+          localStorage.setItem('csl_custom_words', JSON.stringify(stored));
+        } catch (e) {
+          console.warn('Could not cache sheet words to localStorage:', e);
+        }
+
+        renderCategories();
+        renderAlphabetBar();
+        renderWordGrid();
+      }
+    } catch (err) {
+      console.warn('Could not load from Google Sheets:', err);
+    }
+  }
+
   function init() {
     initDOMElements();
     loadCustomWords();
     loadModifiedWords();
+
+    // --- Auto-load from Google Sheets (cloud sync for PC <-> phone) ---
+    const sheetsUrl = CSL_CONFIG.GOOGLE_SHEETS_API_URL || localStorage.getItem('csl_sheets_api_url');
+    if (sheetsUrl) {
+      loadFromGoogleSheets(sheetsUrl);
+    }
+
     applyAccessibilitySettings();
     updateFavoritesBadge();
 
@@ -3310,6 +3431,42 @@
 
   function saveCustomWordsBatch(wordList) {
     if (!Array.isArray(wordList) || wordList.length === 0) return;
+
+    // --- Sync to Google Sheets (cloud sync for PC <-> phone) ---
+    const sheetsUrl = CSL_CONFIG.GOOGLE_SHEETS_API_URL || localStorage.getItem('csl_sheets_api_url');
+    if (sheetsUrl) {
+      wordList.forEach(sign => {
+        fetch(sheetsUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            id: sign.id,
+            wordKh: sign.wordKh,
+            wordEn: sign.wordEn,
+            phonetic: sign.phonetic,
+            category: sign.category,
+            consonant: sign.consonant,
+            youtubeUrl: sign.youtubeUrl || sign.videoUrl || '',
+            videoUrl: sign.videoUrl || '',
+            drawingUrl: sign.drawingUrl || sign.driveImageUrl || '',
+            driveImageUrl: sign.driveImageUrl || sign.drawingUrl || '',
+            realImageUrl: sign.realImageUrl || sign.image || '',
+            image: sign.image || sign.realImageUrl || '',
+            description: sign.description,
+            handshape: sign.handshape,
+            location: sign.location,
+            movement: sign.movement,
+            facialExpression: sign.facialExpression,
+            exampleKh: sign.exampleKh,
+            exampleEn: sign.exampleEn,
+            level: sign.level,
+            popular: !!sign.popular
+          })
+        }).catch(err => {
+          console.warn('Google Sheets sync failed for', sign.wordKh, err);
+        });
+      });
+    }
 
     const sanitizedList = [];
     wordList.forEach(raw => {
