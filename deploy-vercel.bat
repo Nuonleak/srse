@@ -37,11 +37,11 @@ if errorlevel 1 (
     echo [!] Nothing to commit or commit failed (may already be committed)
 )
 
-echo [4/6] Setting main branch...
-git branch -M main >nul 2>&1
+echo [4/6] Setting master branch...
+git branch -M master >nul 2>&1
 
 echo [5/6] Pushing to GitHub...
-git push -u origin main
+git push -u origin master
 if errorlevel 1 (
     echo [!] Push failed! 
     echo [!] You may need to authenticate with GitHub.
