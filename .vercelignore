@@ -1,0 +1,13 @@
+backend/
+node_modules/
+.env
+*.md
+*.bat
+*.ps1
+*.yaml
+alembic/
+scripts/
+venv/
+__pycache__/
+*.pyc
+.env.example

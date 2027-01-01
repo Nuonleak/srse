@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="km" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>វចនានុក្រមភាសាសញ្ញាកម្ពុជា | Cambodian Sign Language Dictionary (CSL)</title>
+  
+  <!-- Primary Meta Tags -->
+  <meta name="title" content="វចនានុក្រមភាសាសញ្ញាកម្ពុជា | Cambodian Sign Language Dictionary">
+  <meta name="description" content="កម្មវិធីវចនានុក្រមភាសាសញ្ញាកម្ពុជាទំនើប បរិយាបន្ន និងងាយស្រួលរៀនសម្រាប់ទាំងអស់គ្នា ដោយមានសញ្ញា វីដេអូ ចលនាយឺត (Slow-Motion) និងការពន្យល់លម្អិត">
+
+  <!-- Google Fonts Preconnect & Stylesheet -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Inter:wght@300;400;500;600;700;800&family=Kantumruy+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Koulen&family=Moul&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+            },
+            teal: {
+              600: '#0d9488',
+              700: '#0f766e',
+            },
+            amber: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          },
+          fontFamily: {
+            khmer: ['Kantumruy Pro', 'Battambang', 'sans-serif'],
+            koulen: ['Koulen', 'Kantumruy Pro', 'sans-serif'],
+            heading: ['Koulen', 'Kantumruy Pro', 'sans-serif'],
+            moul: ['Moul', 'serif'],
+            latin: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="bg-slate-50 text-slate-900 font-khmer antialiased min-h-screen flex flex-col selection:bg-amber-400 selection:text-slate-900">
+
+  <!-- ================= TOP NAVIGATION BAR ================= -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-slate-200/80 shadow-[0_4px_25px_-5px_rgba(0,0,0,0.05)] transition-all duration-200">
+    <!-- Top Decorative Gradient Accent Line -->
+    <div class="h-[3px] w-full bg-gradient-to-r from-blue-600 via-indigo-600 to-amber-400"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo & Title -->
+        <a href="#" id="nav-logo" class="flex items-center gap-3.5 group cursor-pointer focus:outline-none shrink-0">
+          <div class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-blue-700 via-indigo-600 to-blue-500 text-white flex items-center justify-center shadow-md shadow-blue-500/25 group-hover:scale-105 group-hover:shadow-blue-500/40 transition-all duration-200">
+            <!-- Glow effect -->
+            <div class="absolute inset-0 rounded-2xl bg-blue-400/20 blur-xs pointer-events-none"></div>
+            <!-- Sign Language Hand Graphic -->
+            <svg class="w-6 h-6 sm:w-7 sm:h-7 relative z-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 11.5V14m0-2.5v-6a1.5 1.5 0 113 0m-3 6a1.5 1.5 0 00-3 0v2a7.5 7.5 0 0015 0v-5a1.5 1.5 0 00-3 0m-6-3V11m0-5.5v-1a1.5 1.5 0 013 0v4m0 0V11m0-5.5a1.5 1.5 0 013 0v3m0 0V11"/>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <h1 class="hero-title font-heading-dynamic font-koulen text-lg sm:text-xl lg:text-2xl text-blue-950 group-hover:text-blue-700 transition-colors leading-tight tracking-wide">
+              វចនានុក្រមភាសាសញ្ញាកម្ពុជា
+            </h1>
+            <span class="text-[11px] sm:text-xs text-slate-500 font-latin font-medium tracking-wide">
+              Cambodian Sign Language Dictionary (CSL)
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Quick Links Navigation -->
+        <nav class="hidden md:flex items-center gap-1.5 lg:gap-2 text-xs sm:text-sm font-semibold text-slate-600">
+          <a href="#" id="nav-home" class="px-3.5 py-2 rounded-xl text-blue-700 bg-gradient-to-r from-blue-50 to-indigo-50/70 font-bold border border-blue-100/90 shadow-2xs hover:bg-blue-100/80 transition-all whitespace-nowrap">
+            ទំព័រដើម
+          </a>
+          <a href="#" id="nav-about" class="px-3 py-2 rounded-xl text-slate-600 hover:text-blue-700 hover:bg-slate-100/80 transition-all whitespace-nowrap">
+            អំពីភាសាសញ្ញា
+          </a>
+          <a href="#" id="nav-popular" class="px-3 py-2 rounded-xl text-slate-600 hover:text-amber-600 hover:bg-amber-50/80 transition-all flex items-center gap-1.5 whitespace-nowrap">
+            <span>🔥</span> <span>ពាក្យពេញនិយម</span>
+          </a>
+          <a href="#" id="nav-help" class="px-3 py-2 rounded-xl text-slate-600 hover:text-blue-700 hover:bg-slate-100/80 transition-all whitespace-nowrap">
+            ជំនួយ
+          </a>
+
+          <!-- Add Sign / Import Action -->
+          <button type="button" id="btn-open-add-modal" class="whitespace-nowrap ml-1 px-3.5 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-700 hover:to-indigo-800 text-white font-bold text-xs flex items-center gap-1.5 shadow-md shadow-blue-500/20 hover:shadow-blue-500/30 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+            <span>បន្ថែមពាក្យ / នាំចូល</span>
+          </button>
+        </nav>
+
+        <!-- Right Side Utility Controls (Accessibility, Favorites, Font) -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          
+          <!-- Favorites Saved Words Pill -->
+          <button type="button" id="nav-favorites" 
+                  class="relative p-2.5 rounded-xl border border-slate-200/90 bg-white text-slate-600 hover:text-rose-600 hover:bg-rose-50/80 hover:border-rose-200 shadow-2xs hover:shadow-xs transition-all cursor-pointer"
+                  title="ពាក្យដែលបានរក្សាទុក (Saved Words)">
+            <svg class="w-5 h-5 fill-none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+            </svg>
+            <span id="favorites-count-badge" class="hidden absolute -top-1.5 -right-1.5 bg-rose-500 text-white font-bold text-[10px] w-5 h-5 rounded-full flex items-center justify-center shadow-xs">
+              0
+            </span>
+          </button>
+
+          <!-- Font Size Adjuster Group -->
+          <div class="hidden sm:flex items-center border border-slate-200/90 rounded-xl overflow-hidden bg-slate-50/80 text-xs font-bold text-slate-600 shadow-2xs">
+            <button type="button" id="font-size-dec" class="px-2.5 py-2 hover:bg-white hover:text-blue-700 transition-colors cursor-pointer" title="បន្ថយទំហំអក្សរ (Decrease Font)">
+              A-
+            </button>
+            <div class="w-px h-3.5 bg-slate-200"></div>
+            <button type="button" id="font-size-inc" class="px-2.5 py-2 hover:bg-white hover:text-blue-700 transition-colors cursor-pointer" title="បង្កើនទំហំអក្សរ (Increase Font)">
+              A+
+            </button>
+          </div>
+
+          <!-- Heading Font Style Switcher Pill -->
+          <div class="relative">
+            <button type="button" id="font-family-toggle" 
+                    class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl border border-slate-200/90 bg-white text-slate-700 hover:text-blue-700 hover:border-blue-200 shadow-2xs hover:shadow-xs text-xs font-bold transition-all cursor-pointer"
+                    title="ផ្លាស់ប្តូរពុម្ពអក្សរ (Switch Heading Font)">
+              <span class="text-xs">🔤</span>
+              <span id="current-font-name" class="font-koulen tracking-wide text-xs">គូលែន</span>
+              <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            
+            <!-- Dropdown Menu -->
+            <div id="font-family-menu" class="hidden absolute right-0 mt-2 w-52 bg-white rounded-2xl shadow-xl border border-slate-200/90 py-1.5 z-50">
+              <div class="px-3.5 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                ជ្រើសរើសពុម្ពអក្សរ
+              </div>
+              <button type="button" data-font="koulen" class="font-select-option w-full px-3.5 py-2 text-left flex items-center justify-between hover:bg-blue-50 text-slate-800 hover:text-blue-700 transition-colors">
+                <div>
+                  <div class="font-koulen text-sm text-blue-900 leading-tight">គូលែន (Koulen)</div>
+                  <div class="text-[10px] text-slate-500 font-latin">Modern Bold Display</div>
+                </div>
+                <span class="font-check-koulen text-blue-600 font-bold">✓</span>
+              </button>
+              <button type="button" data-font="kantumruy" class="font-select-option w-full px-3.5 py-2 text-left flex items-center justify-between hover:bg-blue-50 text-slate-800 hover:text-blue-700 transition-colors">
+                <div>
+                  <div class="font-khmer font-bold text-xs text-slate-800 leading-tight">កន្ទុំរុយ (Kantumruy)</div>
+                  <div class="text-[10px] text-slate-500 font-latin">Contemporary Sans</div>
+                </div>
+                <span class="font-check-kantumruy text-blue-600 font-bold hidden">✓</span>
+              </button>
+              <button type="button" data-font="moul" class="font-select-option w-full px-3.5 py-2 text-left flex items-center justify-between hover:bg-blue-50 text-slate-800 hover:text-blue-700 transition-colors">
+                <div>
+                  <div class="font-moul text-xs text-slate-800 leading-tight">មូល (Moul)</div>
+                  <div class="text-[10px] text-slate-500 font-latin">Traditional Heritage</div>
+                </div>
+                <span class="font-check-moul text-blue-600 font-bold hidden">✓</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- High Contrast Mode Button -->
+          <button type="button" id="toggle-contrast-btn" 
+                  class="p-2.5 rounded-xl border border-slate-200/90 bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 shadow-2xs hover:shadow-xs transition-all cursor-pointer"
+                  title="បិទ/បើកកម្រិតពណ៌ច្បាស់ (High Contrast Mode)">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+            </svg>
+          </button>
+
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO & POWERFUL SEARCH SECTION ================= -->
+  <section class="relative z-30 bg-slate-950 text-white pt-16 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8">
+    
+    <!-- Deep gradient layers & radiant glow spheres (overflow isolated to prevent page scrolling while allowing dropdown to expand freely across screen) -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+      <div class="absolute inset-0 bg-gradient-to-b from-slate-950 via-[#0a1945] to-slate-900"></div>
+      
+      <!-- Luminous Ambient Orbs -->
+      <div class="absolute -top-32 left-1/4 w-[500px] h-[500px] rounded-full bg-blue-600/25 blur-[120px]"></div>
+      <div class="absolute top-1/2 -right-20 w-[450px] h-[450px] rounded-full bg-indigo-500/20 blur-[130px]"></div>
+      <div class="absolute -bottom-20 left-10 w-[400px] h-[400px] rounded-full bg-sky-400/15 blur-[100px]"></div>
+      <div class="absolute top-10 right-1/4 w-[300px] h-[300px] rounded-full bg-amber-400/10 blur-[90px]"></div>
+
+      <!-- Tech Grid Pattern Overlay -->
+      <div class="absolute inset-0 opacity-[0.07] bg-[radial-gradient(#ffffff_1.5px,transparent_1.5px)] [background-size:32px_32px]"></div>
+    </div>
+
+    <div class="relative max-w-4xl mx-auto text-center">
+      
+      <!-- Main Headline -->
+      <h2 id="hero-headline" class="hero-title font-heading-dynamic font-koulen text-3xl sm:text-5xl lg:text-6xl leading-tight sm:leading-tight mb-4 tracking-wide drop-shadow-xl">
+        <span class="bg-gradient-to-r from-white via-blue-50 to-amber-200 bg-clip-text text-transparent">
+          ស្វែងរក និងរៀនភាសាសញ្ញាកម្ពុជា
+        </span>
+      </h2>
+
+      <p class="text-slate-100 text-sm sm:text-base md:text-lg max-w-3xl mx-auto mb-8 font-normal leading-relaxed tracking-normal">
+        ស្វែងយល់ពីទម្រង់ដៃ ទឹកមុខ និងរបៀបធ្វើសញ្ញាត្រឹមត្រូវ <br class="hidden sm:inline">សម្រាប់ទំនាក់ទំនងទូទៅ វិទ្យាសាស្ត្រ គណិតវិទ្យា និងបច្ចេកវិទ្យា។
+      </p>
+
+      <!-- Search Bar Container with Autocomplete -->
+      <div id="search-container" class="relative z-40 max-w-2xl mx-auto text-left group">
+        
+        <!-- Ambient Glow behind Search Bar -->
+        <div class="absolute -inset-1 rounded-full bg-gradient-to-r from-blue-500 via-indigo-500 to-amber-400 opacity-20 group-focus-within:opacity-50 blur-xl transition-all duration-500 pointer-events-none"></div>
+
+        <!-- Search Bar Input Shell -->
+        <div class="relative flex items-center p-1.5 sm:p-2 rounded-full bg-slate-900/85 backdrop-blur-2xl border border-white/20 shadow-[0_15px_35px_-5px_rgba(0,0,0,0.45),0_5px_15px_rgba(0,0,0,0.25)] focus-within:shadow-[0_20px_45px_-5px_rgba(37,99,235,0.45),0_8px_20px_rgba(0,0,0,0.3)] focus-within:border-blue-400 focus-within:ring-4 focus-within:ring-blue-500/30 transition-all duration-300">
+          
+          <!-- Search Icon Badge (Rounded circle matching the pill shape) -->
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gradient-to-tr from-blue-600 via-indigo-600 to-indigo-700 flex items-center justify-center text-white shadow-md shadow-blue-500/30 shrink-0 ml-0.5 group-focus-within:scale-105 group-focus-within:shadow-blue-500/50 transition-all duration-300">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+          </div>
+
+          <!-- Input (Bright white text with high readability on dark background) -->
+          <input type="text" 
+                 id="search-input" 
+                 placeholder="ស្វែងរកពាក្យ ឬសញ្ញា... (ឧទាហរណ៍៖ សួស្តី, អរគុណ, អាតូម)"
+                 class="w-full py-2.5 sm:py-3 px-3 sm:px-4 text-sm sm:text-base bg-transparent text-white placeholder:text-slate-400 focus:outline-none font-medium leading-relaxed"
+                 autocomplete="off"
+                 aria-label="ស្វែងរកពាក្យភាសាសញ្ញា">
+
+          <!-- Clear Button -->
+          <button type="button" 
+                  id="clear-search-btn" 
+                  class="hidden w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white border border-white/15 flex items-center justify-center transition-all mr-1 shrink-0 cursor-pointer shadow-2xs hover:scale-105"
+                  title="លុបការស្វែងរក (Clear search)">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+
+          <!-- Search Key Shortcut Indicator -->
+          <div class="hidden sm:flex items-center gap-1.5 pr-2.5 shrink-0">
+            <kbd class="px-2.5 py-1 text-xs font-mono font-bold text-slate-300 bg-white/10 border border-white/20 rounded-lg shadow-2xs group-focus-within:text-blue-300 group-focus-within:border-blue-400 transition-colors">/</kbd>
+          </div>
+
+        </div>
+
+        <!-- Instant Autocomplete Dropdown (Scrollable displaying all results across screen) -->
+        <div id="search-suggestions" 
+             class="hidden absolute left-0 right-0 top-full mt-2.5 max-h-[60vh] sm:max-h-[70vh] md:max-h-[520px] overflow-y-auto bg-slate-900/98 backdrop-blur-2xl rounded-2xl shadow-[0_25px_60px_rgba(0,0,0,0.7)] border border-slate-700/80 z-50">
+          <!-- Populated by JavaScript -->
+        </div>
+
+      </div>
+
+      <!-- Quick Search Helper Tags -->
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-2 text-xs">
+        <span class="inline-flex items-center gap-1.5 text-blue-200/90 font-medium px-2 py-1">
+          <svg class="w-3.5 h-3.5 text-amber-400 animate-pulse" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.316.492-.474 1.002-.544 1.493-.07.49-.06.974.032 1.442.09.467.26.924.508 1.343.498.837 1.258 1.547 2.186 2.02a6.978 6.978 0 012.348 2.052 7.02 7.02 0 011.097 3.652c0 1.905-.767 3.633-2.008 4.887a6.978 6.978 0 01-4.942 2.062c-1.875 0-3.603-.757-4.87-1.996A6.978 6.978 0 012 15.053c0-1.28.347-2.482.956-3.522.61-1.04 1.49-1.892 2.544-2.455.527-.282 1.09-.486 1.666-.606.577-.12 1.16-.145 1.73-.074.57.07 1.118.23 1.62.47.502.24.945.56 1.307.946.362.387.632.84.792 1.332.16.492.215 1.01.162 1.53-.053.52-.212 1.017-.468 1.465-.257.447-.61.83-1.037 1.127-.427.297-.916.495-1.433.58a4.992 4.992 0 01-1.57-.02 4.974 4.974 0 01-1.472-.61 4.98 4.98 0 01-1.228-1.12 4.994 4.994 0 01-.84-1.515 5.01 5.01 0 01-.305-1.782c0-.62.115-1.218.332-1.77.217-.552.536-1.05.934-1.47.398-.42.875-.758 1.404-1.002.53-.243 1.107-.384 1.7-.42.592-.036 1.185.034 1.745.205.56.172 1.077.44 1.524.787.447.348.81.777 1.07 1.265.26.488.405 1.026.425 1.584.02.557-.083 1.107-.3 1.62-.218.513-.538.972-.94 1.353-.402.38-.88.665-1.405.84a4.015 4.015 0 01-1.59.167 4.01 4.01 0 01-1.5-.515 3.992 3.992 0 01-1.238-1.102 4.004 4.004 0 01-.734-1.54 4.032 4.032 0 01-.137-1.706z"/>
+          </svg>
+          <span>ពាក្យពេញនិយម៖</span>
+        </span>
+        <button type="button" onclick="document.getElementById('search-input').value='សួស្តី'; document.getElementById('search-input').dispatchEvent(new Event('input'))" class="px-3.5 py-1 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 border border-white/15 text-white hover:text-amber-300 font-medium backdrop-blur-md transition-all shadow-xs inline-flex items-center gap-1.5 cursor-pointer">
+          <span>👋</span> <span>សួស្តី</span>
+        </button>
+        <button type="button" onclick="document.getElementById('search-input').value='អរគុណ'; document.getElementById('search-input').dispatchEvent(new Event('input'))" class="px-3.5 py-1 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 border border-white/15 text-white hover:text-amber-300 font-medium backdrop-blur-md transition-all shadow-xs inline-flex items-center gap-1.5 cursor-pointer">
+          <span>🙏</span> <span>អរគុណ</span>
+        </button>
+        <button type="button" onclick="document.getElementById('search-input').value='សមីការ'; document.getElementById('search-input').dispatchEvent(new Event('input'))" class="px-3.5 py-1 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 border border-white/15 text-white hover:text-amber-300 font-medium backdrop-blur-md transition-all shadow-xs inline-flex items-center gap-1.5 cursor-pointer">
+          <span>➗</span> <span>សមីការ</span>
+        </button>
+        <button type="button" onclick="document.getElementById('search-input').value='ម៉ូលេគុល'; document.getElementById('search-input').dispatchEvent(new Event('input'))" class="px-3.5 py-1 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 border border-white/15 text-white hover:text-amber-300 font-medium backdrop-blur-md transition-all shadow-xs inline-flex items-center gap-1.5 cursor-pointer">
+          <span>🧪</span> <span>ម៉ូលេគុល</span>
+        </button>
+        <button type="button" onclick="document.getElementById('search-input').value='ទំនាញផែនដី'; document.getElementById('search-input').dispatchEvent(new Event('input'))" class="px-3.5 py-1 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 border border-white/15 text-white hover:text-amber-300 font-medium backdrop-blur-md transition-all shadow-xs inline-flex items-center gap-1.5 cursor-pointer">
+          <span>🌍</span> <span>ទំនាញផែនដី</span>
+        </button>
+        <button type="button" onclick="document.getElementById('search-input').value='កម្ទេច'; document.getElementById('search-input').dispatchEvent(new Event('input'))" class="px-3.5 py-1 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 border border-white/15 text-white hover:text-amber-300 font-medium backdrop-blur-md transition-all shadow-xs inline-flex items-center gap-1.5 cursor-pointer">
+          <span>✨</span> <span>កម្ទេច</span>
+        </button>
+        <button type="button" onclick="document.getElementById('search-input').value='កាំរង្វង់'; document.getElementById('search-input').dispatchEvent(new Event('input'))" class="px-3.5 py-1 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 border border-white/15 text-white hover:text-amber-300 font-medium backdrop-blur-md transition-all shadow-xs inline-flex items-center gap-1.5 cursor-pointer">
+          <span>⭕</span> <span>កាំរង្វង់</span>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= CATEGORY KPI METRIC CARDS ================= -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-3 w-full">
+    
+    <!-- KPI Header with Quick Stats Bar -->
+    <div class="mb-4">
+      <div>
+        <h3 class="text-xl sm:text-2xl font-bold text-slate-800 flex items-center gap-2">
+          <span>📂 ជំពូក និងផ្នែកភាសាសញ្ញា</span>
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">ជ្រើសរើសជំពូកដើម្បីត្រងមើលសញ្ញាតាមមុខវិជ្ជា និងស្ថិតិនីមួយៗ</p>
+      </div>
+    </div>
+
+    <!-- Category KPI Cards Grid (5 columns on desktop for 10 categories, 2 on mobile) -->
+    <div id="category-filter-container" 
+         class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4.5 w-full">
+      <!-- Rendered dynamically by JS into beautiful KPI cards -->
+    </div>
+
+  </section>
+
+  <!-- ================= MAIN CONTENT GRID (WORD CARDS) ================= -->
+  <main id="dictionary-content" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full flex-grow">
+    
+    <!-- Results Header & Active Badges -->
+    <div id="word-grid-results-header" class="hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-200/80">
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="results-count" class="font-bold text-slate-700 text-sm">
+          បានរកឃើញ ១៨១ ពាក្យ
+        </span>
+        <div id="active-filter-badges" class="flex flex-wrap items-center gap-1.5 ml-1">
+          <!-- Dynamic filter badges -->
+        </div>
+      </div>
+
+      <div class="text-xs text-slate-400 flex items-center gap-2">
+        <span>ជំនួយ៖ ចុចលើពាក្យ ឬប៊ូតុង "មើលសញ្ញា" ដើម្បីបើកវីដេអូ</span>
+      </div>
+    </div>
+
+    <!-- Word Grid Container -->
+    <div id="word-grid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <!-- Dynamically filled with responsive cards -->
+    </div>
+
+    <!-- Empty State (When no results match) -->
+    <div id="empty-state" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-dashed border-slate-300 max-w-xl mx-auto my-8">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center text-3xl mb-4">
+        🔍
+      </div>
+      <h4 class="font-bold text-lg text-slate-800 mb-2">មិនមានពាក្យត្រូវគ្នានឹងការស្វែងរកទេ</h4>
+      <p class="text-sm text-slate-500 mb-6 leading-relaxed">
+        សូមសាកល្បងស្វែងរកដោយប្រើពាក្យគន្លឹះផ្សេងទៀត ឬកំណត់តម្រងទាំងអស់ឡើងវិញ។
+      </p>
+      <button type="button" 
+              onclick="document.getElementById('search-input').value=''; document.getElementById('search-input').dispatchEvent(new Event('input'))"
+              class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md transition-all">
+        បង្ហាញពាក្យទាំងអស់ឡើងវិញ
+      </button>
+    </div>
+
+  </main>
+
+  <!-- ================= INTERACTIVE SIGN DETAIL MODAL ================= -->
+  <div id="detail-modal" 
+       class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/75 backdrop-blur-md items-center justify-center p-2 sm:p-4 md:p-6"
+       role="dialog" 
+       aria-modal="true" 
+       aria-labelledby="modal-word-kh">
+    
+    <div id="detail-modal-content" 
+         class="relative w-full max-w-7xl bg-white rounded-3xl shadow-[0_25px_80px_rgba(15,23,42,0.35)] border border-slate-200/90 overflow-hidden flex flex-col my-auto max-h-[94vh]">
+      
+      <!-- Modal Top Action Bar (Clean, Simple & Easy to Look) -->
+      <div class="px-5 sm:px-7 py-3.5 bg-white border-b border-slate-100 flex items-center justify-between gap-3 shrink-0">
+        
+        <!-- Left: Word Title & Information -->
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          
+          <!-- Prev / Next Navigation Arrows (Clean & Minimal) -->
+          <div class="flex items-center gap-0.5 bg-slate-100/90 rounded-xl p-0.5 shrink-0">
+            <button type="button" id="modal-prev-btn" 
+                    class="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-white transition-all cursor-pointer"
+                    title="ពាក្យមុន (←)">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <button type="button" id="modal-next-btn" 
+                    class="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-white transition-all cursor-pointer"
+                    title="ពាក្យបន្ទាប់ (→)">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+
+          <!-- Category Badge -->
+          <span id="modal-category-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 shrink-0 whitespace-nowrap">
+            <!-- Set by JS -->
+          </span>
+          <span id="modal-level-badge" class="hidden">
+            <!-- Set by JS -->
+          </span>
+
+          <!-- Word Title in Khmer & English (Matching Modern Geometric Sans-Serif) -->
+          <div class="flex items-baseline gap-2.5 min-w-0 truncate" id="modal-title-view-box">
+            <h2 id="modal-word-kh" class="font-khmer font-bold text-xl sm:text-2xl text-slate-900 leading-none shrink-0 whitespace-nowrap">
+              <!-- Khmer Word -->
+            </h2>
+            <div class="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-500 font-latin truncate">
+              <span id="modal-word-en" class="truncate text-slate-600 font-bold"></span>
+              <span id="modal-phonetic" class="text-slate-400 font-normal hidden xl:inline shrink-0 whitespace-nowrap"></span>
+            </div>
+          </div>
+
+          <!-- Word Title in Edit Mode (Hidden by default) -->
+          <div id="modal-title-edit-box" class="hidden flex items-center gap-2 min-w-0 flex-1">
+            <input type="text" id="edit-word-kh" class="w-28 sm:w-36 px-2.5 py-1 text-sm font-bold border border-blue-400 rounded-xl bg-white text-slate-900 font-khmer focus:outline-none focus:ring-1 focus:ring-blue-500 shrink-0" placeholder="ពាក្យខ្មែរ">
+            <input type="text" id="edit-word-en" class="w-28 sm:w-36 px-2.5 py-1 text-xs font-semibold border border-blue-300 rounded-xl bg-white text-blue-700 font-latin focus:outline-none focus:ring-1 focus:ring-blue-500 shrink-0" placeholder="English Word">
+            <input type="text" id="edit-phonetic" class="w-24 sm:w-32 px-2.5 py-1 text-xs border border-slate-300 rounded-xl bg-white text-slate-600 font-latin focus:outline-none shrink-0" placeholder="Phonetic">
+          </div>
+        </div>
+
+        <!-- Right: Actions Icons (Edit, Save, Cancel, Speak, Favorite, Share, Close) -->
+        <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+
+          <!-- Edit Button (ប៊ូតុង កែប្រែ) -->
+          <button type="button" id="modal-edit-btn" 
+                  class="px-2.5 py-1.5 rounded-xl text-slate-600 hover:text-blue-600 hover:bg-slate-100 font-medium text-xs flex items-center gap-1 transition-colors cursor-pointer shrink-0"
+                  title="កែប្រែ រូបភាព វីដេអូ ឬសញ្ញា">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+            <span class="hidden sm:inline">កែប្រែ</span>
+          </button>
+
+          <!-- Save Button (ប៊ូតុង រក្សាទុក - Shown in edit mode) -->
+          <button type="button" id="modal-save-btn" 
+                  class="hidden px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs flex items-center gap-1 transition-all shadow-xs cursor-pointer shrink-0"
+                  title="រក្សាទុកការកែប្រែ">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+            <span>រក្សាទុក</span>
+          </button>
+
+          <!-- Cancel Edit Button (ប៊ូតុង បោះបង់ - Shown in edit mode) -->
+          <button type="button" id="modal-cancel-edit-btn" 
+                  class="hidden px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-100 hover:bg-slate-200 text-slate-600 font-medium text-xs transition-colors cursor-pointer shrink-0"
+                  title="បោះបង់ការកែប្រែ">
+            <span>បោះបង់</span>
+          </button>
+          
+          <!-- Speak Pronunciation -->
+          <button type="button" id="modal-speak-btn"
+                  class="p-2 rounded-xl text-slate-500 hover:text-blue-600 hover:bg-slate-100 transition-colors shrink-0 cursor-pointer"
+                  title="ស្តាប់ការបញ្ចេញសំឡេង">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+          </button>
+
+          <!-- Favorite Button -->
+          <button type="button" id="modal-favorite-btn" 
+                  class="p-2 rounded-xl text-slate-500 hover:text-rose-600 hover:bg-slate-100 transition-colors shrink-0 cursor-pointer"
+                  title="រក្សាទុកជាពាក្យចំណូលចិត្ត">
+            <!-- Icon by JS -->
+          </button>
+
+          <!-- Share Button -->
+          <button type="button" id="modal-share-btn" 
+                  class="p-2 rounded-xl text-slate-500 hover:text-blue-600 hover:bg-slate-100 transition-colors shrink-0 cursor-pointer"
+                  title="ចម្លងតំណភ្ជាប់">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+          </button>
+
+          <!-- Subtle Divider line -->
+          <div class="h-5 w-px bg-slate-200 mx-1 shrink-0"></div>
+
+          <!-- Close Modal (X) -->
+          <button type="button" id="modal-close-btn" 
+                  class="p-2 rounded-xl text-slate-400 hover:text-slate-800 hover:bg-slate-100 transition-colors shrink-0 cursor-pointer"
+                  title="បិទផ្ទាំង (Close - Esc)">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+
+        </div>
+      </div>
+
+      <!-- ================= MODAL BODY: 3-COLUMN INTERFACE ================= -->
+      <!-- Column 1: Sign Language Drawing | Column 2: Sign Language Video | Column 3: Picture Related to Sign -->
+      <div class="relative overflow-y-auto overflow-x-hidden bg-slate-50/70 p-4 sm:p-6">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
+          
+          <!-- ================= CARD 1: Sign Language Drawing (រូបគំនូរសញ្ញា CSL) ================= -->
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs flex flex-col justify-between space-y-3">
+            <div>
+              <!-- Header with Drawing Caption & Action Controls (Replaces old header & removes bottom overlay) -->
+              <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-slate-100 gap-2">
+                <div class="flex items-center gap-2 min-w-0 flex-1">
+                  <span class="w-2.5 h-2.5 rounded-full bg-blue-500 shrink-0"></span>
+                  <span id="drawing-caption" class="text-xs font-bold text-slate-800 truncate" title="គំនូរសញ្ញាផ្លូវការ CSL (MoEYS)">
+                    គំនូរសញ្ញាផ្លូវការ CSL (MoEYS)
+                  </span>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" id="btn-quick-edit-drawing" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 hover:text-blue-800 flex items-center gap-1 text-[11px] font-semibold border border-blue-200/80 transition-colors cursor-pointer active:scale-95 shadow-2xs" title="កែប្រែរូបគំនូរ (Edit Drawing)">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                    <span>កែប្រែ</span>
+                  </button>
+                  <button type="button" id="btn-zoom-drawing" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900 flex items-center gap-1 text-[11px] font-semibold border border-slate-200 transition-colors cursor-pointer active:scale-95 shadow-2xs" title="ពង្រីកមើលរូបគំនូរ (Zoom Drawing)">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                    <span>ពង្រីក</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Drawing Showcase Card (Aspect 4/3) - 100% Unobscured View -->
+              <div id="drawing-visual-container" class="relative w-full aspect-[4/3] rounded-2xl bg-white border border-slate-200/90 shadow-xs overflow-hidden flex items-center justify-center group mb-3">
+                <!-- Official CSL Drawing (Google Drive / Technical Sketch) -->
+                <div id="drawing-media-target" class="w-full h-full flex items-center justify-center p-3 bg-white">
+                  <img id="modal-drawing-img" src="" alt="CSL Sign Drawing" class="w-full h-full object-contain rounded-xl transition-transform duration-300 group-hover:scale-105">
+                </div>
+              </div>
+
+              <!-- Edit Mode Panel for Drawing (Hidden by default) -->
+              <div id="edit-panel-drawing" class="hidden mb-3 p-3 rounded-xl bg-blue-50/80 border border-blue-200 text-xs space-y-2">
+                <div class="flex items-center justify-between font-bold text-blue-900">
+                  <span class="flex items-center gap-1.5"><span>🎨</span> <span>ប្ដូររូបគំនូរសញ្ញា (Change Drawing)</span></span>
+                  <label class="cursor-pointer px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-[11px] shadow-xs flex items-center gap-1 transition-colors">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                    <span>ជ្រើសរើសរូប</span>
+                    <input type="file" id="input-drawing-file" accept="image/*" class="hidden">
+                  </label>
+                </div>
+                <div class="space-y-1">
+                  <label for="input-drawing-url" class="text-[11px] text-slate-500 font-medium">ឬ បញ្ចូលតំណភ្ជាប់រូបគំនូរ (URL / Google Drive Link)៖</label>
+                  <input type="text" id="input-drawing-url" placeholder="https://lh3.googleusercontent.com/d/... ឬ https://..." class="w-full px-3 py-1.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-800 focus:outline-none focus:border-blue-500">
+                </div>
+              </div>
+
+              <!-- Gesture Practice Tip (Balanced visual space) -->
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 text-xs text-slate-600 space-y-1">
+                <div class="font-bold text-slate-700 flex items-center gap-1.5">
+                  <span class="text-blue-500">💡</span> <span>គន្លឹះនៃការអនុវត្ត (CSL Guide)</span>
+                </div>
+                <p class="text-[11px] text-slate-500 leading-relaxed">
+                  ផ្ដោតលើទម្រង់ម្រាមដៃ និងទិសដៅព្រួញចលនា ដើម្បីអនុវត្តសញ្ញាបានត្រឹមត្រូវតាមស្ដង់ដាផ្លូវការ។
+                </p>
+              </div>
+
+            </div>
+
+            <!-- Subtle Status Footnote -->
+            <div class="text-[11px] text-slate-400 flex items-center gap-1 pt-2 border-t border-slate-100">
+              <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+              <span>គំនូរស្ដង់ដា MoEYS កម្ពុជា</span>
+            </div>
+          </div>
+
+          <!-- ================= CARD 2: Sign Language Video / Gesture Studio (វីដេអូសញ្ញា) ================= -->
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs flex flex-col justify-between space-y-3">
+            <div>
+              <!-- Header with Video Caption & Status Indicators (Replaces old header & removes bottom overlay) -->
+              <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-slate-100 gap-2">
+                <div class="flex items-center gap-2 min-w-0 flex-1">
+                  <span class="w-2.5 h-2.5 rounded-full bg-purple-500 animate-pulse shrink-0"></span>
+                  <span id="video-caption-header" class="text-xs font-bold text-slate-800 truncate" title="វីដេអូសញ្ញា CSL">
+                    វីដេអូសញ្ញា CSL
+                  </span>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span id="player-speed-indicator" class="px-2 py-0.5 rounded-lg bg-amber-50 border border-amber-200/90 text-amber-800 font-mono text-[11px] font-bold shadow-2xs">1x</span>
+                  <span class="px-2 py-0.5 rounded-lg bg-slate-100 border border-slate-200/80 text-slate-600 font-mono text-[11px] font-semibold shadow-2xs">Loop ON</span>
+                </div>
+              </div>
+
+              <!-- Video / Live Gesture Screen Container (Aspect 4/3) - 100% Unobscured View -->
+              <div id="gesture-visual-container" class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3 bg-slate-950 border border-slate-800 shadow-sm">
+                <!-- Live animated gesture / video player rendered by JS -->
+              </div>
+
+              <!-- Edit Mode Panel for Video (Hidden by default) -->
+              <div id="edit-panel-video" class="hidden mb-3 p-3 rounded-xl bg-amber-50/80 border border-amber-200 text-xs space-y-2 text-slate-800">
+                <div class="flex items-center justify-between font-bold text-amber-900">
+                  <span class="flex items-center gap-1.5"><span>🎬</span> <span>ប្ដូរវីដេអូ ឬចលនា (Change Video)</span></span>
+                  <label class="cursor-pointer px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-[11px] shadow-xs flex items-center gap-1 transition-colors">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                    <span>ជ្រើសរើសវីដេអូ</span>
+                    <input type="file" id="input-video-file" accept="video/*" class="hidden">
+                  </label>
+                </div>
+                <div class="space-y-1">
+                  <label for="input-video-url" class="text-[11px] text-slate-500 font-medium">ឬ បញ្ចូលតំណភ្ជាប់វីដេអូ (Video URL / MP4 / Drive)៖</label>
+                  <input type="text" id="input-video-url" placeholder="https://... ឬ assets/videos/..." class="w-full px-3 py-1.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-800 focus:outline-none focus:border-amber-500">
+                </div>
+                <div class="flex items-center gap-2 pt-0.5">
+                  <label for="select-gesture-type" class="text-[11px] text-slate-500 font-medium shrink-0">ប្រភេទចលនា៖</label>
+                  <select id="select-gesture-type" class="w-full bg-white border border-slate-300 text-xs text-slate-800 rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-amber-500">
+                    <option value="salute-wave">គ្រវីដៃ / លើកដៃ (Salute & Wave)</option>
+                    <option value="chin-forward">ចង្កាទៅមុខ (Chin Forward)</option>
+                    <option value="sampeah">សំពះ (Sampeah Respect)</option>
+                    <option value="chest-circle">រង្វង់ដើមទ្រូង (Chest Circle)</option>
+                    <option value="two-hand-open">ដៃទាំងពីរបើក (Two Hands Open)</option>
+                    <option value="pointing">ចង្អុលបង្ហាញ (Pointing)</option>
+                    <option value="earth-globe">រង្វង់ផែនដី (Earth Globe)</option>
+                    <option value="math-equal">គណិតវិទ្យា (Math Gesture)</option>
+                    <option value="sun-absorb">ស្រូបពន្លឺ (Absorb / Sun)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Camera Mirror Practice Container (Hidden by default) -->
+              <div id="camera-container" class="hidden mb-3 relative rounded-2xl overflow-hidden border-2 border-emerald-500 bg-black aspect-[4/3]">
+                <video id="practice-video" class="w-full h-full object-cover mirror-video" autoplay playsinline muted></video>
+                <div class="absolute top-2 left-2 px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold shadow flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+                  កញ្ចក់កាមេរ៉ាអនុវត្តផ្ទាល់ខ្លួន (Camera Mirror)
+                </div>
+              </div>
+
+              <!-- Video & Motion Playback Controls Bar -->
+              <div class="p-2 rounded-xl bg-slate-50 border border-slate-200/70 shadow-2xs mb-3">
+                <div class="flex items-center justify-between gap-2">
+                  
+                  <!-- Left Controls: Slow-Mo & Replay -->
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" id="toggle-slow-mo-btn" 
+                            class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:border-amber-400 hover:text-amber-600 transition-all flex items-center gap-1 shadow-2xs cursor-pointer active:scale-95"
+                            title="ប្តូរល្បឿនចលនាយឺត (Slow-Motion 0.5x)">
+                      <span>🐢</span>
+                      <span>Slow-Mo</span>
+                    </button>
+
+                    <!-- Slow Mo Active Badge -->
+                    <span id="slow-mo-badge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400 text-slate-900 animate-pulse">
+                      0.5x
+                    </span>
+
+                    <button type="button" id="replay-loop-btn" 
+                            class="p-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors shadow-2xs cursor-pointer active:scale-95"
+                            title="ចាក់ឡើងវិញ (Replay / Loop)">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                    </button>
+                  </div>
+
+                  <!-- Speed Selector Dropdown -->
+                  <div class="flex items-center gap-1.5 text-xs">
+                    <label for="speed-select" class="text-slate-400 font-medium text-[11px]">ល្បឿន៖</label>
+                    <select id="speed-select" class="bg-white text-slate-700 text-xs font-semibold rounded-lg px-2 py-1 border border-slate-200 focus:outline-none focus:border-purple-400 shadow-2xs cursor-pointer">
+                      <option value="0.25">0.25x (យឺត)</option>
+                      <option value="0.5">0.5x (Slow)</option>
+                      <option value="0.75">0.75x</option>
+                      <option value="1.0" selected>1.0x (Normal)</option>
+                      <option value="1.25">1.25x (លឿន)</option>
+                    </select>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- Step-by-Step Gesture Instruction (ការពន្យល់ពីរបៀបធ្វើសញ្ញា) -->
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/60 shadow-2xs">
+                <div class="flex items-center gap-1.5 mb-1.5 text-xs font-bold text-slate-700">
+                  <span class="text-indigo-600">📝</span> <span>ការពន្យល់ពីរបៀបធ្វើសញ្ញា (Instructions)</span>
+                </div>
+                <p id="modal-description" class="text-xs text-slate-600 leading-relaxed font-normal">
+                  <!-- Description text -->
+                </p>
+                <textarea id="edit-description" rows="3" class="hidden w-full mt-2 p-2.5 text-xs border border-indigo-200 rounded-xl bg-white text-slate-800 focus:outline-none focus:border-indigo-500 shadow-inner" placeholder="បញ្ចូលការពន្យល់ពីរបៀបធ្វើសញ្ញា..."></textarea>
+              </div>
+
+            </div>
+
+            <!-- Subtle Status Footnote -->
+            <div class="text-[11px] text-slate-400 flex items-center justify-between pt-2 border-t border-slate-100">
+              <span>Space សម្រាប់ Slow-Mo</span>
+              <span class="text-slate-400">Loop លំនាំដើម</span>
+            </div>
+          </div>
+
+          <!-- ================= CARD 3: Picture Related to Sign / Real Context (រូបភាពជាក់ស្ដែង) ================= -->
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs flex flex-col justify-between space-y-3">
+            <div>
+              <!-- Header with Picture Caption & Action Controls (Replaces old header & removes bottom overlay) -->
+              <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-slate-100 gap-2">
+                <div class="flex items-center gap-2 min-w-0 flex-1">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+                  <span id="related-img-caption" class="text-xs font-bold text-slate-800 truncate" title="រូបភាពជាក់ស្ដែងតំណាងពាក្យ">
+                    រូបភាពជាក់ស្ដែងតំណាងពាក្យ
+                  </span>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" id="btn-quick-edit-picture" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 hover:text-emerald-800 flex items-center gap-1 text-[11px] font-semibold border border-emerald-200/80 transition-colors cursor-pointer active:scale-95 shadow-2xs" title="កែប្រែរូបភាពជាក់ស្ដែង (Edit Picture)">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                    <span>កែប្រែ</span>
+                  </button>
+                  <button type="button" id="btn-zoom-picture" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900 flex items-center gap-1 text-[11px] font-semibold border border-slate-200 transition-colors cursor-pointer active:scale-95 shadow-2xs" title="ពង្រីកមើលរូបភាពជាក់ស្ដែង (Zoom Picture)">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                    <span>ពង្រីក</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Related Picture Showcase Card (Aspect 4/3) - 100% Unobscured View -->
+              <div id="related-picture-container" class="relative w-full aspect-[4/3] rounded-2xl bg-white border border-slate-200/90 shadow-xs overflow-hidden flex items-center justify-center group mb-3">
+                <!-- High Resolution Contextual Real-world Photograph -->
+                <div id="picture-media-target" class="w-full h-full flex items-center justify-center bg-slate-50">
+                  <img id="modal-related-img" src="" alt="Real Object / Concept" class="w-full h-full object-cover rounded-xl transition-transform duration-500 group-hover:scale-105">
+                </div>
+              </div>
+
+              <!-- Edit Mode Panel for Picture (Hidden by default) -->
+              <div id="edit-panel-picture" class="hidden mb-3 p-3 rounded-xl bg-emerald-50/80 border border-emerald-200 text-xs space-y-2">
+                <div class="flex items-center justify-between font-bold text-emerald-900">
+                  <span class="flex items-center gap-1.5"><span>🖼️</span> <span>ប្ដូររូបភាពជាក់ស្ដែង (Change Picture)</span></span>
+                  <label class="cursor-pointer px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-[11px] shadow-xs flex items-center gap-1 transition-colors">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                    <span>ជ្រើសរើសរូប</span>
+                    <input type="file" id="input-picture-file" accept="image/*" class="hidden">
+                  </label>
+                </div>
+                <div class="space-y-1">
+                  <label for="input-picture-url" class="text-[11px] text-slate-500 font-medium">ឬ បញ្ចូលតំណភ្ជាប់រូបភាពជាក់ស្ដែង (Image URL)៖</label>
+                  <input type="text" id="input-picture-url" placeholder="https://images.unsplash.com/... ឬ https://..." class="w-full px-3 py-1.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-800 focus:outline-none focus:border-emerald-500">
+                </div>
+              </div>
+
+              <!-- Example Sentence (ឧទាហរណ៍ប្រយោគ) -->
+              <div class="mb-3">
+                <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200/70 shadow-2xs">
+                  <div class="flex items-center gap-1.5 mb-1 text-xs font-bold text-amber-900">
+                    <span>💬</span> <span>ឧទាហរណ៍ប្រយោគ (Example Sentence)</span>
+                  </div>
+                  <div id="example-view-box">
+                    <p id="modal-example-kh" class="text-xs sm:text-sm font-medium text-slate-900 leading-relaxed mb-0.5">
+                      <!-- Khmer example -->
+                    </p>
+                    <p id="modal-example-en" class="text-[11px] text-slate-500 font-latin italic leading-relaxed">
+                      <!-- English example -->
+                    </p>
+                  </div>
+                  <div id="example-edit-box" class="hidden space-y-2 mt-2">
+                    <label class="text-[11px] font-semibold text-amber-900">កែប្រែឧទាហរណ៍ប្រយោគ៖</label>
+                    <input type="text" id="edit-example-kh" class="w-full px-2.5 py-1.5 text-xs border border-amber-300 rounded-xl bg-white text-slate-900 focus:outline-none focus:border-amber-500" placeholder="ឧទាហរណ៍ជាភាសាខ្មែរ...">
+                    <input type="text" id="edit-example-en" class="w-full px-2.5 py-1.5 text-xs border border-amber-300 rounded-xl bg-white text-slate-700 font-latin focus:outline-none focus:border-amber-500" placeholder="English example sentence...">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Related Signs (ពាក្យដែលពាក់ព័ន្ធ) -->
+              <div>
+                <div class="flex items-center gap-1.5 text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">
+                  <span>🔗</span> <span>ពាក្យដែលពាក់ព័ន្ធ (Related Signs)</span>
+                </div>
+                <div id="modal-related-signs" class="flex flex-wrap gap-1.5 min-h-[26px] items-center">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Subtle Status Footnote -->
+            <div class="text-[11px] text-slate-400 flex items-center gap-1 pt-2 border-t border-slate-100">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span>បរិបទរូបភាពជីវិតប្រចាំថ្ងៃ</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= IMAGE LIGHTBOX MODAL (ZOOM FOR DRAWING / PICTURE) ================= -->
+  <div id="image-lightbox-modal" class="hidden fixed inset-0 z-[60] bg-slate-950/90 backdrop-blur-md items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true">
+    <div class="relative max-w-4xl w-full bg-slate-900 rounded-3xl border border-slate-700 overflow-hidden shadow-2xl flex flex-col my-auto max-h-[90vh]">
+      <!-- Lightbox Header -->
+      <div class="px-5 py-3 border-b border-slate-800 flex items-center justify-between text-white">
+        <div class="flex items-center gap-2">
+          <span id="lightbox-icon" class="text-lg">🔍</span>
+          <h4 id="lightbox-title" class="font-bold text-sm text-slate-200">ពង្រីកមើលរូបភាពសញ្ញា</h4>
+        </div>
+        <button type="button" id="lightbox-close-btn" class="p-2 rounded-xl bg-slate-800 hover:bg-rose-900/60 text-slate-300 hover:text-white transition-colors" title="បិទ (Esc)">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <!-- Lightbox Content -->
+      <div class="w-full flex-1 flex items-center justify-center p-4 sm:p-6 bg-slate-950/60 overflow-hidden min-h-[300px]">
+        <img id="lightbox-img" src="" alt="Enlarged Visual" class="max-w-full max-h-[70vh] object-contain rounded-2xl shadow-2xl border border-slate-800">
+      </div>
+      <!-- Lightbox Footer -->
+      <div class="px-5 py-3 border-t border-slate-800/80 bg-slate-900/90 flex items-center justify-between text-xs text-slate-400">
+        <p id="lightbox-caption" class="text-slate-300 font-medium"></p>
+        <span class="text-slate-500">ចុច Esc ឬចុចខាងក្រៅដើម្បីបិទ</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ABOUT CSL MODAL (អំពីភាសាសញ្ញា) ================= -->
+  <div id="about-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+        <h3 class="font-heading-dynamic font-koulen text-2xl text-blue-900 tracking-wide">អំពីភាសាសញ្ញាកម្ពុជា (About CSL)</h3>
+        <button type="button" class="close-extra-modal p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="space-y-4 text-sm text-slate-600 leading-relaxed">
+        <p>
+          <strong>ភាសាសញ្ញាកម្ពុជា (Cambodian Sign Language - CSL)</strong> គឺជាភាសាធម្មជាតិដ៏ពេញលេញ និងមានតម្លៃជាប្រវត្តិសាស្ត្រដែលត្រូវបានប្រើប្រាស់ដោយសហគមន៍ជនថ្លង់នៅកម្ពុជា។ វាមានវេយ្យាករណ៍ និងវាក្យសព្ទផ្ទាល់ខ្លួន ដោយរួមផ្សំនឹងចលនាដៃ សញ្ញា និងការបញ្ចេញទឹកមុខយ៉ាងច្បាស់លាស់។
+        </p>
+
+        <div class="bg-blue-50 p-4 rounded-2xl border border-blue-100">
+          <h4 class="font-bold text-blue-900 mb-2">៤ កត្តាសំខាន់នៃភាសាសញ្ញា៖</h4>
+          <ul class="list-disc list-inside space-y-1 text-slate-700">
+            <li><strong>Handshape (រូបរាងដៃ)៖</strong> ការពត់ ឬលាតម្រាមដៃឱ្យបានត្រឹមត្រូវ។</li>
+            <li><strong>Location (ទីតាំង)៖</strong> កន្លែងដែលធ្វើសញ្ញាធៀបនឹងរាងកាយ។</li>
+            <li><strong>Movement (ចលនា)៖</strong> ទិសដៅ និងចង្វាក់នៃការរំកិលដៃ។</li>
+            <li><strong>Facial Expressions (ទឹកមុខ)៖</strong> កែវភ្នែក ចិញ្ចើម និងមាត់ដែលបញ្ជាក់ពីវេយ្យាករណ៍។</li>
+          </ul>
+        </div>
+
+        <p class="text-xs text-slate-500">
+          កម្មវិធីវចនានុក្រមនេះត្រូវបានបង្កើតឡើងក្នុងគោលបំណងលើកកម្ពស់ការអប់រំបរិយាបន្ន និងផ្តល់ឱកាសដល់សិស្ស និស្សិត គ្រូបង្រៀន និងសាធារណជនទូទៅក្នុងការរៀនសូត្រ និងប្រាស្រ័យទាក់ទងជាមួយសហគមន៍ជនថ្លង់។
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= HELP & SHORTCUTS MODAL (ជំនួយ) ================= -->
+  <div id="help-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+        <h3 class="font-heading-dynamic font-koulen text-2xl text-blue-900 tracking-wide">ជំនួយ និងគន្លឹះប្រើប្រាស់ (Help)</h3>
+        <button type="button" class="close-extra-modal p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="space-y-4 text-sm text-slate-700">
+        <h4 class="font-bold text-slate-900">ផ្លូវកាត់ក្តារចុច (Keyboard Shortcuts)៖</h4>
+        <div class="space-y-2 text-xs">
+          <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-100">
+            <span>ស្វែងរកពាក្យភ្លាមៗ</span>
+            <kbd class="px-2 py-1 bg-white border border-slate-200 rounded font-mono font-bold">/</kbd>
+          </div>
+          <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-100">
+            <span>បិទផ្ទាំង (Close Modal)</span>
+            <kbd class="px-2 py-1 bg-white border border-slate-200 rounded font-mono font-bold">Esc</kbd>
+          </div>
+          <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-100">
+            <span>បើក/បិទចលនាយឺត (Slow-Motion)</span>
+            <kbd class="px-2 py-1 bg-white border border-slate-200 rounded font-mono font-bold">Space</kbd> ឬ <kbd class="px-2 py-1 bg-white border border-slate-200 rounded font-mono font-bold">S</kbd>
+          </div>
+          <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-100">
+            <span>មើលពាក្យបន្ទាប់ / មុន</span>
+            <div class="flex gap-1">
+              <kbd class="px-2 py-1 bg-white border border-slate-200 rounded font-mono font-bold">&larr;</kbd>
+              <kbd class="px-2 py-1 bg-white border border-slate-200 rounded font-mono font-bold">&rarr;</kbd>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-3 bg-amber-50 rounded-xl border border-amber-200 text-xs text-amber-900 leading-relaxed">
+          💡 <strong>គន្លឹះរៀនសញ្ញា៖</strong> ប្រើប្រាស់ប៊ូតុង <strong>"ចលនាយឺត (Slow-Mo)"</strong> និងជ្រើសរើសល្បឿនវីដេអូ ដើម្បីមើលសញ្ញាដៃឱ្យកាន់តែច្បាស់ និងងាយស្រួលអនុវត្តតាម!
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ADD WORD & IMPORT MODAL (បន្ថែមពាក្យ និងនាំចូលទិន្នន័យ) ================= -->
+  <div id="add-word-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 max-h-[92vh] overflow-y-auto my-auto">
+      
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+        <div>
+          <h3 class="font-heading-dynamic font-koulen text-2xl text-blue-900 leading-snug tracking-wide">បន្ថែមពាក្យ ឬនាំចូលទិន្នន័យ</h3>
+          <p class="text-xs text-slate-500">បន្ថែមពាក្យភាសាសញ្ញាថ្មី ឬនាំចូលពី Google Drive / CSV / JSON</p>
+        </div>
+        <button type="button" id="close-add-modal-btn" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Tab Switcher -->
+      <div class="flex border-b border-slate-200 mb-6 gap-2">
+        <button type="button" id="tab-add-single" class="pb-2.5 px-4 font-bold text-sm text-blue-600 border-b-2 border-blue-600">
+          ✍️ បន្ថែមពាក្យមួយ
+        </button>
+        <button type="button" id="tab-add-batch" class="pb-2.5 px-4 font-bold text-sm text-slate-500 hover:text-slate-800 border-b-2 border-transparent">
+          📥 នាំចូលជាបាច់ (Batch JSON/CSV)
+        </button>
+      </div>
+
+      <!-- Single Word Form Content -->
+      <form id="form-add-word" class="space-y-4">
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">ពាក្យខ្មែរ (Khmer Word) *</label>
+            <input type="text" id="add-word-kh" required placeholder="ឧ. សួស្តី" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:outline-none focus:border-blue-600 font-bold">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">ពាក្យអង់គ្លេស (English) *</label>
+            <input type="text" id="add-word-en" required placeholder="ឧ. Hello" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:outline-none focus:border-blue-600">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">សូរសព្ទ (Phonetic)</label>
+            <input type="text" id="add-word-phonetic" placeholder="ឧ. Suos-dey" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:outline-none focus:border-blue-600">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">ជំពូក (Category) *</label>
+            <select id="add-word-category" required class="w-full px-3 py-2.5 text-sm rounded-xl border border-slate-200 focus:outline-none focus:border-blue-600">
+              <option value="daily">🇰🇭 សញ្ញាភាសាខ្មែរ</option>
+              <option value="math">➗ សញ្ញាគណិតវិទ្យា</option>
+              <option value="chemistry">🧪 សញ្ញាគីមីវិទ្យា</option>
+              <option value="physics">⚛️ សញ្ញារូបវិទ្យា</option>
+              <option value="biology">🧬 សញ្ញាជីវវិទ្យា</option>
+              <option value="geohist">🌍 សញ្ញាភូមិវិទ្យា & ប្រវត្តិ</option>
+              <option value="tech">💻 សញ្ញាបច្ចេកវិទ្យា</option>
+              <option value="country">🌐 សញ្ញាប្រទេស</option>
+              <option value="province">📍 សញ្ញាខេត្ត ក្រុង</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">ព្យញ្ជនៈដើម (Initial)</label>
+            <input type="text" id="add-word-consonant" maxlength="1" placeholder="ឧ. ស" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:outline-none focus:border-blue-600 text-center font-bold">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">ការពន្យល់លម្អិតពីរបៀបធ្វើសញ្ញា (Instructions)</label>
+          <textarea id="add-description" rows="2" placeholder="ពិពណ៌នាពីរបៀបធ្វើសញ្ញាមួយជំហានម្តងៗ..." class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:border-blue-600"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">ឧទាហរណ៍ប្រយោគ (Example Sentence)</label>
+          <input type="text" id="add-example-kh" placeholder="ប្រយោគជាភាសាខ្មែរ..." class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 mb-2">
+          <input type="text" id="add-example-en" placeholder="Example sentence in English..." class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200">
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-xs font-bold text-slate-700">តំណភ្ជាប់រូបភាព ឬគំនូរសញ្ញា (Picture / Drawing URL)</label>
+            <label class="cursor-pointer px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 font-semibold text-[11px] border border-blue-200/80 flex items-center gap-1 transition-colors shadow-2xs">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+              <span>ជ្រើសរើសរូប</span>
+              <input type="file" id="add-drawing-file" accept="image/*" class="hidden">
+            </label>
+          </div>
+          <div class="relative flex items-center">
+            <input type="text" id="add-drawing-url" placeholder="https://lh3.googleusercontent.com/d/... ឬ URL រូបភាពពី Google Drive / Web" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 font-mono text-xs focus:outline-none focus:border-blue-600">
+            <div id="add-drawing-preview-box" class="hidden absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1.5 bg-white/95 px-2 py-0.5 rounded-lg border border-slate-200 shadow-2xs">
+              <img id="add-drawing-preview-img" src="" alt="Preview" class="w-6 h-6 object-cover rounded">
+              <button type="button" id="btn-clear-add-drawing" class="text-slate-400 hover:text-red-500 text-sm font-bold px-1" title="លុបចេញ">&times;</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-xs font-bold text-slate-700">តំណភ្ជាប់វីដេអូ ឬឯកសារ (Video / Drive Embed URL)</label>
+            <label class="cursor-pointer px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 font-semibold text-[11px] border border-blue-200/80 flex items-center gap-1 transition-colors shadow-2xs">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              <span>ជ្រើសរើសវីដេអូ</span>
+              <input type="file" id="add-video-file" accept="video/*" class="hidden">
+            </label>
+          </div>
+          <div class="relative flex items-center">
+            <input type="text" id="add-video-url" placeholder="assets/videos/... ឬ URL វីដេអូ Drive" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 font-mono text-xs focus:outline-none focus:border-blue-600">
+            <div id="add-video-preview-box" class="hidden absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1.5 bg-white/95 px-2 py-0.5 rounded-lg border border-slate-200 shadow-2xs">
+              <span class="text-[11px] text-blue-600 font-semibold flex items-center gap-1">
+                <svg class="w-3.5 h-3.5 text-blue-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/></svg>
+                <span id="add-video-filename" class="max-w-[120px] truncate">វីដេអូរួចរាល់</span>
+              </span>
+              <button type="button" id="btn-clear-add-video" class="text-slate-400 hover:text-red-500 text-sm font-bold px-1" title="លុបចេញ">&times;</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-3">
+          <button type="button" class="close-add-modal-btn px-5 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 font-bold text-sm">
+            បោះបង់
+          </button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md transition-all">
+            💾 រក្សាទុកពាក្យថ្មី
+          </button>
+        </div>
+
+      </form>
+
+      <!-- Batch Import Content (Hidden by default) -->
+      <div id="panel-add-batch" class="hidden space-y-4">
+        
+        <!-- Google Sheets Direct Sync Section -->
+        <div class="p-4 bg-gradient-to-br from-emerald-50 via-teal-50/50 to-blue-50/40 rounded-2xl border border-emerald-200 shadow-xs space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-xs text-emerald-950 flex items-center gap-1.5">
+              <span>📊</span>
+              <span>ទាញយកទិន្នន័យផ្ទាល់ពី Google Sheets (Live Sync)</span>
+            </span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold border border-emerald-200">Google Apps Script</span>
+          </div>
+          <p class="text-[11px] text-emerald-900 leading-relaxed">
+            បញ្ចូលតំណភ្ជាប់ Web App URL ពី Google Apps Script ដើម្បីទាញយកពាក្យ និងវីដេអូ YouTube ទាំងអស់មកបង្ហាញលើគេហទំព័រដោយស្វ័យប្រវត្តិ៖
+          </p>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="url" id="input-sheets-api-url" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-3.5 py-2 text-xs font-mono rounded-xl border border-emerald-200 bg-white focus:outline-none focus:border-emerald-600 shadow-2xs">
+            <button type="button" id="btn-sync-sheets" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs transition-all shrink-0 flex items-center justify-center gap-1.5 cursor-pointer active:scale-95">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              <span>ទាញយកទិន្នន័យ (Sync)</span>
+            </button>
+          </div>
+          <div id="sheets-sync-status" class="hidden text-[11px] font-semibold text-emerald-800 flex items-center gap-1.5"></div>
+        </div>
+
+        <div class="p-4 bg-blue-50 rounded-2xl border border-blue-100 text-xs text-blue-900 leading-relaxed">
+          <div class="font-bold text-sm mb-1">💡 របៀបភ្ជាប់ពាក្យ និងវីដេអូពី Google Drive៖</div>
+          <ol class="list-decimal list-inside space-y-1 text-slate-700">
+            <li>បើក Folder ក្នុង Google Drive -> ចុច <strong>Share</strong></li>
+            <li>នៅត្រង់ <em>General Access</em> ប្តូរទៅជា <strong>"Anyone with the link" (អ្នកដែលមានតំណភ្ជាប់អាចមើលបាន)</strong></li>
+            <li>ចម្លងបញ្ជីឈ្មោះពាក្យ ឬ JSON ទិន្នន័យ រួចបិទភ្ជាប់ (Paste) ក្នុងប្រអប់ខាងក្រោម</li>
+          </ol>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">បិទភ្ជាប់ទិន្នន័យជា JSON ឬបញ្ជីពាក្យ (Paste JSON / CSV)</label>
+          <textarea id="batch-import-textarea" rows="8" placeholder='[
+  {
+    "wordKh": "សួស្តី",
+    "wordEn": "Hello",
+    "phonetic": "Suos-dey",
+    "category": "daily",
+    "consonant": "ស",
+    "drawingUrl": "https://lh3.googleusercontent.com/d/...",
+    "description": "លើកបាតដៃបក់ទៅមុខ...",
+    "exampleKh": "សួស្តី! តើអ្នកសុខសប្បាយជាទេ?",
+    "exampleEn": "Hello! How are you?"
+  }
+]' class="w-full px-3.5 py-2.5 text-xs font-mono rounded-xl border border-slate-200 focus:outline-none focus:border-blue-600 bg-slate-50"></textarea>
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <button type="button" id="btn-export-template" class="text-xs text-blue-600 hover:underline font-bold">
+            📄 ទាញយកទម្រង់គំរូ JSON (Export JSON)
+          </button>
+
+          <button type="button" id="btn-submit-batch-import" class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md transition-all">
+            📥 នាំចូលទិន្នន័យឥឡូវនេះ
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= KHMER ALPHABET FILTER BAR (ក - អ) ================= -->
+  <section id="alphabet-filter-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 sm:mt-8 mb-4 sm:mb-5 w-full">
+    <div class="bg-white/95 backdrop-blur-xl border border-slate-200/90 rounded-3xl p-4 sm:p-6 shadow-xl shadow-slate-900/5">
+      
+      <!-- Alphabet Header (Single Unified Row) -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-indigo-800 text-white flex items-center justify-center font-bold text-base shadow-md shadow-blue-500/20 ring-2 ring-blue-50 shrink-0">
+            ក
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="text-sm sm:text-base font-bold text-slate-800 tracking-tight">ស្វែងរកតាមព្យញ្ជនៈខ្មែរ (ក - អ)</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[10px] font-semibold border border-blue-200/70">៣៣ តួអក្សរ</span>
+            </div>
+            <p class="text-[11px] text-slate-500 hidden sm:block mt-0.5">ចុចលើព្យញ្ជនៈដើម្បីត្រងពាក្យសញ្ញាតាមលំដាប់អក្ខរក្រម</p>
+          </div>
+        </div>
+
+        <!-- Master Action & Filter Status (Unified in Single Row) -->
+        <div id="alphabet-header-action" class="flex items-center gap-2 self-start sm:self-center shrink-0">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+
+      <!-- Alphabet Wrap Container -->
+      <div id="alphabet-filter-container" class="w-full">
+        <!-- Rendered by JS -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="mt-3 sm:mt-4 border-t border-slate-200/90 bg-gradient-to-b from-white via-slate-50/80 to-blue-50/40 relative overflow-hidden text-slate-600 text-sm">
+    <!-- Soft Glow Ambient Orbs -->
+    <div class="absolute -top-28 -left-20 w-80 h-80 bg-blue-100/50 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-28 -right-20 w-80 h-80 bg-indigo-100/40 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      
+      <!-- Main Columns Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 mb-10">
+        
+        <!-- Brand & Mission (Span 5 on desktop) -->
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-indigo-800 text-white flex items-center justify-center font-black text-sm tracking-wider shadow-md shadow-blue-500/25 ring-4 ring-blue-50">
+              CSL
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-900 text-base sm:text-lg leading-tight">វចនានុក្រមភាសាសញ្ញាកម្ពុជា</h3>
+              <p class="text-[11px] text-blue-600 font-semibold tracking-wide uppercase mt-0.5">Cambodian Sign Language (CSL)</p>
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-lg">
+            វេទិកាវចនានុក្រមឌីជីថលសម្រាប់លើកកម្ពស់ការយល់ដឹង និងការរៀនភាសាសញ្ញាកម្ពុជា គាំទ្រដល់ឪពុក ម្ដាយ អ្នកអាណាព្យាបាល សិស្ស និស្សិត គ្រូបង្រៀន និងសហគមន៍មនុស្សថ្លង់ ក្នុងការប្រាស្រ័យទាក់ទងគ្នាក្នុងសង្គម៕
+          </p>
+        </div>
+
+        <!-- Quick Categories (Span 4 on desktop) -->
+        <div class="md:col-span-4 space-y-3">
+          <h4 class="font-bold text-slate-900 text-sm mb-3 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+            ជំពូកពេញនិយម
+          </h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <button type="button" onclick="document.querySelector('[data-category-id=\'daily\']')?.click(); window.scrollTo({top: 400, behavior: 'smooth'});" class="group flex items-center justify-between px-3 py-2 rounded-xl bg-white/70 hover:bg-white border border-slate-200/80 hover:border-blue-300 hover:shadow-xs text-slate-700 hover:text-blue-600 transition-all duration-200 cursor-pointer text-left">
+              <span class="flex items-center gap-2"><span>🇰🇭</span> ភាសាខ្មែរទូទៅ</span>
+              <span class="text-slate-300 group-hover:text-blue-500 group-hover:translate-x-0.5 transition-all text-[10px]">→</span>
+            </button>
+            <button type="button" onclick="document.querySelector('[data-category-id=\'math\']')?.click(); window.scrollTo({top: 400, behavior: 'smooth'});" class="group flex items-center justify-between px-3 py-2 rounded-xl bg-white/70 hover:bg-white border border-slate-200/80 hover:border-blue-300 hover:shadow-xs text-slate-700 hover:text-blue-600 transition-all duration-200 cursor-pointer text-left">
+              <span class="flex items-center gap-2"><span>➗</span> គណិតវិទ្យា</span>
+              <span class="text-slate-300 group-hover:text-blue-500 group-hover:translate-x-0.5 transition-all text-[10px]">→</span>
+            </button>
+            <button type="button" onclick="document.querySelector('[data-category-id=\'chemistry\']')?.click(); window.scrollTo({top: 400, behavior: 'smooth'});" class="group flex items-center justify-between px-3 py-2 rounded-xl bg-white/70 hover:bg-white border border-slate-200/80 hover:border-blue-300 hover:shadow-xs text-slate-700 hover:text-blue-600 transition-all duration-200 cursor-pointer text-left">
+              <span class="flex items-center gap-2"><span>🧪</span> គីមីវិទ្យា</span>
+              <span class="text-slate-300 group-hover:text-blue-500 group-hover:translate-x-0.5 transition-all text-[10px]">→</span>
+            </button>
+            <button type="button" onclick="document.querySelector('[data-category-id=\'physics\']')?.click(); window.scrollTo({top: 400, behavior: 'smooth'});" class="group flex items-center justify-between px-3 py-2 rounded-xl bg-white/70 hover:bg-white border border-slate-200/80 hover:border-blue-300 hover:shadow-xs text-slate-700 hover:text-blue-600 transition-all duration-200 cursor-pointer text-left">
+              <span class="flex items-center gap-2"><span>🔬</span> រូបវិទ្យា</span>
+              <span class="text-slate-300 group-hover:text-blue-500 group-hover:translate-x-0.5 transition-all text-[10px]">→</span>
+            </button>
+            <button type="button" onclick="document.querySelector('[data-category-id=\'biology\']')?.click(); window.scrollTo({top: 400, behavior: 'smooth'});" class="group flex items-center justify-between px-3 py-2 rounded-xl bg-white/70 hover:bg-white border border-slate-200/80 hover:border-blue-300 hover:shadow-xs text-slate-700 hover:text-blue-600 transition-all duration-200 cursor-pointer text-left">
+              <span class="flex items-center gap-2"><span>🧬</span> ជីវវិទ្យា</span>
+              <span class="text-slate-300 group-hover:text-blue-500 group-hover:translate-x-0.5 transition-all text-[10px]">→</span>
+            </button>
+            <button type="button" onclick="document.querySelector('[data-category-id=\'tech\']')?.click(); window.scrollTo({top: 400, behavior: 'smooth'});" class="group flex items-center justify-between px-3 py-2 rounded-xl bg-white/70 hover:bg-white border border-slate-200/80 hover:border-blue-300 hover:shadow-xs text-slate-700 hover:text-blue-600 transition-all duration-200 cursor-pointer text-left">
+              <span class="flex items-center gap-2"><span>💻</span> បច្ចេកវិទ្យា</span>
+              <span class="text-slate-300 group-hover:text-blue-500 group-hover:translate-x-0.5 transition-all text-[10px]">→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Standards & Help (Span 3 on desktop) -->
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="font-bold text-slate-900 text-sm mb-3 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            ស្តង់ដារ និងជំនួយ
+          </h4>
+          <ul class="space-y-2.5 text-xs text-slate-600">
+            <li class="flex items-center gap-2.5">
+              <span class="w-4 h-4 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-[10px] font-bold shrink-0">✓</span>
+              <span>កម្រិតពណ៌ច្បាស់ (WCAG AAA)</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="w-4 h-4 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-[10px] font-bold shrink-0">✓</span>
+              <span>ពុម្ពអក្សរ Kantumruy Pro & Moul</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="w-4 h-4 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-[10px] font-bold shrink-0">✓</span>
+              <span>គាំទ្រទាំងទូរស័ព្ទ កុំព្យូទ័រ និង Tablet</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="w-4 h-4 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-[10px] font-bold shrink-0">✓</span>
+              <span>ភាសាខ្មែរ និងអង់គ្លេស (Bilingual)</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Copyright Sub-bar -->
+      <div class="pt-6 mt-6 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <div>
+          © 2026 <span class="font-semibold text-slate-700">វចនានុក្រមភាសាសញ្ញាកម្ពុជា</span> (Cambodian Sign Language Dictionary). រក្សាសិទ្ធិគ្រប់យ៉ាង។
+        </div>
+        <div class="flex items-center gap-2 text-slate-400">
+          <span>Designed with <span class="text-rose-500">❤️</span> for the Deaf Community in Cambodia</span>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Toast Notification (ការជូនដំណឹងជោគជ័យ) -->
+  <div id="csl-toast" class="hidden fixed bottom-6 right-6 z-[70] px-5 py-3.5 rounded-2xl bg-slate-900/95 text-white shadow-2xl border border-slate-700 backdrop-blur-md flex items-center gap-3 transition-all duration-300 transform translate-y-4 opacity-0">
+    <div class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-lg shrink-0">
+      <span id="toast-icon">✓</span>
+    </div>
+    <div class="text-xs">
+      <p id="toast-title" class="font-bold text-emerald-400">ជោគជ័យ</p>
+      <p id="toast-message" class="text-slate-200">បានរក្សាទុកការកែប្រែរួចរាល់!</p>
+    </div>
+  </div>
+
+  <!-- Application Data & Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

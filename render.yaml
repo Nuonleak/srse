@@ -1,0 +1,21 @@
+﻿services:
+  - type: web
+    name: csl-dictionary-api
+    env: python
+    buildCommand: "pip install -r backend/requirements.txt"
+    startCommand: "cd backend && python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+    disks:
+      - name: data
+        mountPath: /app/backend/data
+        sizeGB: 1
+
+databases:
+  - name: csl-dictionary-db
+    plan: free
+    databaseName: csl_dictionary
+    user: postgres
