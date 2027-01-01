@@ -101,7 +101,7 @@
       const updated = CSL_DICTIONARY.find(w => w.id === state.currentWord.id);
       if (updated) {
         state.currentWord = updated;
-        if (typeof renderModalDetails === 'function') renderModalDetails(state.currentWord);
+        if (typeof openDetailModal === 'function') openDetailModal(state.currentWord.id);
       }
     }
     if (typeof renderWordGrid === 'function') renderWordGrid();
