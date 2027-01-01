@@ -1,0 +1,325 @@
+@import url('https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Inter:wght@300;400;500;600;700;800&family=Kantumruy+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Koulen&family=Moul&display=swap');
+
+:root {
+  --font-khmer: 'Kantumruy Pro', system-ui, -apple-system, sans-serif;
+  --font-khmer-head: 'Kantumruy Pro', system-ui, -apple-system, sans-serif;
+  --font-khmer-body: 'Kantumruy Pro', 'Battambang', sans-serif;
+  --font-latin: 'Inter', system-ui, sans-serif;
+  --font-koulen: 'Koulen', 'Kantumruy Pro', cursive, sans-serif;
+  --font-moul: 'Moul', serif;
+
+  --color-primary: #1E40AF;
+  --color-primary-dark: #1E3A8A;
+  --color-primary-light: #3B82F6;
+  --color-accent: #F59E0B;
+  --color-accent-hover: #D97706;
+  --color-bg: #F8FAFC;
+  --color-card: #FFFFFF;
+  --color-text: #0F172A;
+  --color-muted: #64748B;
+}
+
+/* High Contrast Mode */
+body.high-contrast {
+  --color-bg: #000000;
+  --color-card: #121212;
+  --color-text: #FFFFFF;
+  --color-muted: #E2E8F0;
+  --color-primary: #60A5FA;
+  --color-primary-dark: #93C5FD;
+  --color-accent: #FBBF24;
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+}
+
+body.high-contrast .bg-slate-50,
+body.high-contrast .bg-white,
+body.high-contrast .bg-slate-100 {
+  background-color: #18181B !important;
+  color: #F8FAFC !important;
+  border-color: #52525B !important;
+}
+
+body.high-contrast .text-slate-600,
+body.high-contrast .text-slate-500,
+body.high-contrast .text-slate-700 {
+  color: #E2E8F0 !important;
+}
+
+body.high-contrast .border-slate-100,
+body.high-contrast .border-slate-200,
+body.high-contrast .border-slate-300 {
+  border-color: #71717A !important;
+}
+
+/* Typography classes */
+body {
+  font-family: var(--font-khmer-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-khmer-head {
+  font-family: var(--font-khmer-head);
+  letter-spacing: normal;
+}
+
+.font-koulen {
+  font-family: 'Koulen', 'Kantumruy Pro', cursive, sans-serif;
+  letter-spacing: 0.025em;
+}
+
+.font-moul {
+  font-family: 'Moul', serif;
+}
+
+.font-khmer {
+  font-family: var(--font-khmer);
+}
+
+.font-latin {
+  font-family: var(--font-latin);
+}
+
+/* Dynamic Heading Font Themes */
+body.font-theme-koulen .font-heading-dynamic,
+body.font-theme-koulen .hero-title,
+body.font-theme-koulen #nav-logo h1 {
+  font-family: 'Koulen', 'Kantumruy Pro', cursive, sans-serif !important;
+  letter-spacing: 0.025em;
+}
+
+body.font-theme-kantumruy .font-heading-dynamic,
+body.font-theme-kantumruy .hero-title,
+body.font-theme-kantumruy #nav-logo h1 {
+  font-family: 'Kantumruy Pro', sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em;
+}
+
+body.font-theme-moul .font-heading-dynamic,
+body.font-theme-moul .hero-title,
+body.font-theme-moul #nav-logo h1 {
+  font-family: 'Moul', serif !important;
+  font-weight: normal !important;
+}
+
+/* Accessible Font Sizing */
+body.text-size-sm {
+  font-size: 14px;
+}
+body.text-size-base {
+  font-size: 16px;
+}
+body.text-size-lg {
+  font-size: 18px;
+}
+body.text-size-xl {
+  font-size: 20px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Smooth Focus Rings */
+a:focus-visible,
+button:focus-visible,
+input:not(#search-input):focus-visible,
+select:focus-visible {
+  outline: 3px solid #F59E0B !important;
+  outline-offset: 2px !important;
+}
+
+/* Search Bar Input & Autocomplete Dropdown - High Contrast & Readability */
+#search-input {
+  color: #FFFFFF !important;
+  caret-color: #38BDF8 !important;
+  outline: none !important;
+}
+
+#search-input::placeholder {
+  color: #94A3B8 !important;
+}
+
+#search-suggestions {
+  background: rgba(15, 23, 42, 0.98) !important;
+  border-color: rgba(71, 85, 105, 0.9) !important;
+  box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.75), 0 10px 25px -5px rgba(0, 0, 0, 0.5) !important;
+  z-index: 50 !important;
+}
+
+#search-suggestions .suggestion-item:hover {
+  background: rgba(30, 58, 138, 0.45) !important;
+}
+
+#search-suggestions .suggestion-item .font-bold {
+  color: #FFFFFF !important;
+}
+
+#search-suggestions .suggestion-item:hover .font-bold {
+  color: #FBBF24 !important;
+}
+
+#search-suggestions .suggestion-item .font-latin {
+  color: #CBD5E1 !important;
+}
+
+#search-suggestions::-webkit-scrollbar {
+  width: 8px;
+}
+#search-suggestions::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.8);
+  border-radius: 9999px;
+}
+#search-suggestions::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.8);
+  border-radius: 9999px;
+  border: 2px solid rgba(15, 23, 42, 0.8);
+}
+#search-suggestions::-webkit-scrollbar-thumb:hover {
+  background: #38BDF8;
+}
+
+/* Animated Hand Gestures & Visuals */
+@keyframes handWave {
+  0%, 100% {
+    transform: rotate(0deg) translateY(0);
+  }
+  25% {
+    transform: rotate(-14deg) translateY(-4px);
+  }
+  75% {
+    transform: rotate(14deg) translateY(-2px);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes motionFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+.animate-hand-wave {
+  animation: handWave 2s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2.5s ease-in-out infinite;
+}
+
+.animate-motion-float {
+  animation: motionFloat 3s ease-in-out infinite;
+}
+
+.animate-dash-flow {
+  stroke-dasharray: 6 4;
+  animation: dashFlow 1.5s linear infinite;
+}
+
+/* Khmer alphabet pill active glow */
+.consonant-btn.active {
+  background-color: #1E40AF;
+  color: #FFFFFF;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(30, 64, 175, 0.35);
+  transform: translateY(-2px);
+}
+
+/* Card hover elevations */
+.sign-card {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sign-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px -8px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
+}
+
+/* Badge pulse on new or popular */
+.badge-popular {
+  background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+}
+
+/* Modal Backdrop Blur */
+.modal-backdrop {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Video Player Glow */
+.video-player-container {
+  background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+}
+
+/* Mirror Mode for WebCam Practice */
+.mirror-video {
+  transform: scaleX(-1);
+}
+
+/* KPI Cards Styling & Hover Elevation */
+.category-kpi-card {
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.28s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.2s ease;
+  will-change: transform, box-shadow;
+}
+
+body.high-contrast .category-kpi-card {
+  background: #18181B !important;
+  color: #FFFFFF !important;
+  border-color: #52525B !important;
+}
+
+body.high-contrast .category-kpi-card h4,
+body.high-contrast .category-kpi-card span {
+  color: #FFFFFF !important;
+}
+
+/* Print Flashcard Styles */
+@media print {
+  header, footer, .no-print, .search-container, .category-bar, .alphabet-bar {
+    display: none !important;
+  }
+  .sign-card {
+    break-inside: avoid;
+    box-shadow: none !important;
+    border: 1px solid #CBD5E1 !important;
+  }
+}

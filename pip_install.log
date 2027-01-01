@@ -1,0 +1,23 @@
+Collecting fastapi
+  Using cached fastapi-0.170.9-py3-none-any.whl.metadata (27 kB)
+Collecting uvicorn
+  Using cached uvicorn-0.58.0-py3-none-any.whl.metadata (6.8 kB)
+Collecting sqlalchemy
+  Using cached sqlalchemy-2.1.10-cp312-cp312-win_amd64.whl.metadata (9.9 kB)
+Collecting asyncpg
+  Using cached asyncpg-0.32.0-cp312-cp312-win_amd64.whl.metadata (4.5 kB)
+Collecting pydantic
+  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Collecting pydantic-settings
+  Downloading pydantic_settings-2.16.4-py3-none-any.whl.metadata (4.0 kB)
+Collecting python-multipart
+  Downloading python_multipart-0.0.37-py3-none-any.whl.metadata (6.5 kB)
+Collecting python-dotenv
+  Downloading python_dotenv-1.2.5-py3-none-any.whl.metadata (33 kB)
+Collecting alembic
+  Downloading alembic-1.20.1-py3-none-any.whl.metadata (7.3 kB)
+Collecting httpx
+  Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+Collecting gspread
+  Downloading gspread-6.2.1-py3-none-any.whl.metadata (11 kB)
+Collecting google-auth
