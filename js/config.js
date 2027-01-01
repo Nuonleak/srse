@@ -3,7 +3,14 @@
 const CSL_CONFIG = {
   API_BASE_URL: window.location.hostname.includes('vercel.app')
     ? 'https://' + window.location.hostname + '/api'
-    : 'http://localhost:8000/api/v1',
+    : 'http://localhost:8000/api',
   APP_NAME: 'CSL Dictionary',
-  APP_VERSION: '1.0.0'
+  APP_VERSION: '1.0.0',
+
+  // Real-time polling interval (milliseconds)
+  POLL_INTERVAL: 5000,
+
+  // Admin credentials (for demo - change in production)
+  ADMIN_USERNAME: 'admin',
+  ADMIN_PASSWORD: 'admin123',
 };

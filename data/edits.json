@@ -1,0 +1,13 @@
+{
+  "signs": {},
+  "pendingEdits": [],
+  "editHistory": [],
+  "admin": {
+    "username": "admin",
+    "passwordHash": "$2b$12$LQv3c1yqBwHxR4lZ8u1OeO.1kL1.2kL3.4kL5.6kL7.8kL9.0kL1.2kL3.4kL5"
+  },
+  "meta": {
+    "lastUpdated": "2027-01-01T00:00:00Z",
+    "version": "1.0.0"
+  }
+}

@@ -28,7 +28,284 @@
     filterFavoritesOnly: false,
     showWordGrid: false,
     isModalEditing: false,
-    toastTimer: null
+    toastTimer: null,
+    isAuthenticated: false,
+    isAdmin: false,
+    lastPollTime: null,
+    pollingIntervalId: null
+  };
+
+  // --- API HELPER FUNCTIONS ---
+  async function apiGet(endpoint) {
+    try {
+      const res = await fetch(`${CSL_CONFIG.API_BASE_URL}${endpoint}`, {
+        method: 'GET',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include'
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    } catch (err) {
+      console.error('API GET error:', endpoint, err);
+      return { success: false, error: err.message };
+    }
+  }
+
+  async function apiPost(endpoint, payload) {
+    try {
+      const res = await fetch(`${CSL_CONFIG.API_BASE_URL}${endpoint}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    } catch (err) {
+      console.error('API POST error:', endpoint, err);
+      return { success: false, error: err.message };
+    }
+  }
+
+  // --- REAL-TIME POLLING ---
+  function startRealTimePolling() {
+    if (state.pollingIntervalId) clearInterval(state.pollingIntervalId);
+    state.pollingIntervalId = setInterval(async () => {
+      const result = await apiGet('/api/signs/changes?since=' + (state.lastPollTime || ''));
+      if (result.success && result.hasChanges) {
+        state.lastPollTime = result.lastUpdated;
+        const signsResult = await apiGet('/api/signs');
+        if (signsResult.success && signsResult.signs) {
+          applyRemoteSigns(signsResult.signs);
+          showToast('បាននិយាយទំនាក់ទំនងថ្មី!', `មាន ${signsResult.total} ពាក្យដែលត្រូវការបញ្ជាក់ថ្មី។`);
+        }
+      }
+    }, CSL_CONFIG.POLL_INTERVAL);
+  }
+
+  function stopRealTimePolling() {
+    if (state.pollingIntervalId) {
+      clearInterval(state.pollingIntervalId);
+      state.pollingIntervalId = null;
+    }
+  }
+
+  function applyRemoteSigns(remoteSigns) {
+    for (const remote of remoteSigns) {
+      const idx = CSL_DICTIONARY.findIndex(w => w.id === remote.id);
+      if (idx !== -1) {
+        Object.assign(CSL_DICTIONARY[idx], remote);
+      }
+    }
+    if (state.currentWord) {
+      const updated = CSL_DICTIONARY.find(w => w.id === state.currentWord.id);
+      if (updated) {
+        state.currentWord = updated;
+        if (typeof renderModalDetails === 'function') renderModalDetails(state.currentWord);
+      }
+    }
+    if (typeof renderWordGrid === 'function') renderWordGrid();
+  }
+
+  // --- ADMIN AUTHENTICATION ---
+  function adminLogin(username, password) {
+    if (username === CSL_CONFIG.ADMIN_USERNAME && password === CSL_CONFIG.ADMIN_PASSWORD) {
+      state.isAuthenticated = true;
+      state.isAdmin = true;
+      localStorage.setItem('csl_admin', 'true');
+      localStorage.setItem('csl_admin_user', username);
+      updateAdminUI();
+      showToast('បានបញ្ជាក់ផ្ទាំងអាទិត្យ!', `សូមស្វាគមន៍ ${username}។`);
+      return true;
+    }
+    return false;
+  }
+
+  function adminLogout() {
+    state.isAuthenticated = false;
+    state.isAdmin = false;
+    stopRealTimePolling();
+    localStorage.removeItem('csl_admin');
+    localStorage.removeItem('csl_admin_user');
+    updateAdminUI();
+    showToast('បានចាកចេញផ្ទាំងអាទិត្យ', 'អ្នឞត្រូវការបញ្ជាក់ផ្ទាំងដើម្បីកែប្រែ។');
+  }
+
+  function checkAdminSession() {
+    const isAdmin = localStorage.getItem('csl_admin') === 'true';
+    if (isAdmin) {
+      state.isAuthenticated = true;
+      state.isAdmin = true;
+      const user = localStorage.getItem('csl_admin_user') || 'admin';
+      updateAdminUI();
+      showToast('បានបញ្ជាកៈផ្ទាំងអាទិត្យដោយស្រុក!', `សូមស្វាគមន៍ ${user}។`);
+    }
+  }
+
+  function updateAdminUI() {
+    let adminBadge = document.getElementById('admin-badge');
+    if (state.isAdmin) {
+      if (!adminBadge) {
+        adminBadge = document.createElement('span');
+        adminBadge.id = 'admin-badge';
+        adminBadge.className = 'px-3 py-1 rounded-lg bg-amber-500 text-white text-xs font-bold flex items-center gap-1.5 animate-pulse';
+        adminBadge.innerHTML = '<span>👑</span> <span id="admin-user-display">Admin</span>';
+        const headerNav = document.querySelector('header .flex.items-center.justify-between');
+        if (headerNav) headerNav.appendChild(adminBadge);
+      }
+      document.getElementById('admin-user-display').textContent = localStorage.getItem('csl_admin_user') || 'Admin';
+    } else if (adminBadge) {
+      adminBadge.remove();
+    }
+
+    let adminMenuItem = document.getElementById('nav-admin-panel');
+    if (state.isAdmin) {
+      if (!adminMenuItem) {
+        adminMenuItem = document.createElement('a');
+        adminMenuItem.id = 'nav-admin-panel';
+        adminMenuItem.href = '#';
+        adminMenuItem.className = 'px-3 py-2 rounded-xl text-slate-600 hover:text-amber-600 hover:bg-amber-50/80 transition-all whitespace-nowrap font-semibold';
+        adminMenuItem.innerHTML = '<span>⚙️</span> <span>ផ្នែកគ្រប់គ្រង</span>';
+        adminMenuItem.addEventListener('click', (e) => {
+          e.preventDefault();
+          openAdminPanel();
+        });
+        const navLinks = document.querySelector('nav.hidden.md\\:flex.items-center.gap-1.5');
+        if (navLinks) {
+          const addBtn = navLinks.querySelector('#btn-open-add-modal');
+          if (addBtn) addBtn.parentNode.insertBefore(adminMenuItem, addBtn);
+          else navLinks.appendChild(adminMenuItem);
+        }
+      }
+    } else if (adminMenuItem) {
+      adminMenuItem.remove();
+    }
+  }
+
+  function openAdminPanel() {
+    if (!state.isAdmin) return;
+    let adminPanel = document.getElementById('admin-panel-modal');
+    if (!adminPanel) {
+      adminPanel = document.createElement('div');
+      adminPanel.id = 'admin-panel-modal';
+      adminPanel.className = 'hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/75 backdrop-blur-md items-center justify-center p-4';
+      adminPanel.innerHTML = `
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden border border-slate-200/90">
+          <div class="px-6 py-4 bg-amber-600 text-white rounded-t-3xl flex items-center justify-between">
+            <h2 class="text-xl font-bold flex items-center gap-2">⚙️ ផ្នែកគ្រប់គ្រង (Admin Panel)</h2>
+            <button onclick="closeAdminPanel()" class="text-white hover:text-amber-100 font-bold text-xl">&times;</button>
+          </div>
+          <div class="p-6 overflow-y-auto max-h-[70vh]">
+            <div class="mb-6">
+              <h3 class="text-lg font-bold text-slate-800 mb-2 flex items-center gap-2">📋 ឧបករណ៍កែប្រែ (Pending Edits)</h3>
+              <div id="admin-pending-list" class="space-y-3"></div>
+            </div>
+            <div class="mb-6">
+              <h3 class="text-lg font-bold text-slate-800 mb-2 flex items-center gap-2">📜 ប្រវត្តិកែប្រែ (Edit History)</h3>
+              <div id="admin-history-list" class="space-y-3"></div>
+            </div>
+          </div>
+          <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex justify-between">
+            <button onclick="closeAdminPanel()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition-colors">បិទ (Close)</button>
+            <button onclick="refreshAdminPanel()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-medium transition-colors">🔄 Refresh</button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(adminPanel);
+    }
+    adminPanel.classList.remove('hidden');
+    adminPanel.classList.add('flex');
+    refreshAdminPanel();
+  }
+
+  function closeAdminPanel() {
+    const panel = document.getElementById('admin-panel-modal');
+    if (panel) {
+      panel.classList.add('hidden');
+      panel.classList.remove('flex');
+    }
+  }
+
+  async function refreshAdminPanel() {
+    if (!state.isAdmin) return;
+    const pendingResult = await apiGet('/api/edits/pending');
+    const historyResult = await apiGet('/api/edits/history');
+
+    const pendingList = document.getElementById('admin-pending-list');
+    const historyList = document.getElementById('admin-history-list');
+
+    if (pendingList && pendingResult.success) {
+      pendingList.innerHTML = '';
+      if (pendingResult.pendingEdits && pendingResult.pendingEdits.length > 0) {
+        pendingResult.pendingEdits.forEach(edit => {
+          const item = document.createElement('div');
+          item.className = 'p-4 rounded-2xl border border-slate-200 bg-white flex items-center justify-between';
+          item.innerHTML = `
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded">${edit.editType}</span>
+                <span class="text-xs font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded">Pending</span>
+              </div>
+              <p class="text-sm font-semibold text-slate-800 truncate">Sign ID: ${edit.signId}</p>
+              <p class="text-xs text-slate-500 truncate">By: ${edit.submittedBy} at ${new Date(edit.submittedAt).toLocaleString()}</p>
+              <div class="mt-2 text-xs text-slate-400 font-mono">${JSON.stringify(edit.changes).slice(0, 100)}...</div>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="approveEdit('${edit.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors">✅ Approve</button>
+              <button onclick="rejectEdit('${edit.id}')" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition-colors">❌ Reject</button>
+            </div>
+          `;
+          pendingList.appendChild(item);
+        });
+      } else {
+        pendingList.innerHTML = '<p class="text-slate-500 text-sm italic">មិនមានឧបករណ៍កែប្រែដែលរอការការណ៍ទេ។</p>';
+      }
+    }
+
+    if (historyList && historyResult.success) {
+      historyList.innerHTML = '';
+      if (historyResult.history && historyResult.history.length > 0) {
+        historyResult.history.slice(0, 20).forEach(edit => {
+          const statusColor = edit.status === 'approved' ? 'emerald-600' : 'rose-600';
+          const statusBg = edit.status === 'approved' ? 'emerald-50' : 'rose-50';
+          const item = document.createElement('div');
+          item.className = 'p-3 rounded-xl border border-slate-100 bg-slate-50 flex items-center justify-between text-xs';
+          item.innerHTML = `
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-semibold text-slate-800 truncate">${edit.signId}</p>
+              <p class="text-xs text-slate-500 truncate">${edit.editType} by ${edit.submittedBy}</p>
+              <p class="text-[10px] text-slate-400">${new Date(edit.submittedAt).toLocaleString()}</p>
+            </div>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold ${statusColor} bg-${statusBg}">${edit.status}</span>
+          `;
+          historyList.appendChild(item);
+        });
+      } else {
+        historyList.innerHTML = '<p class="text-slate-500 text-sm italic">មិនមានប្រវត្តិកែប្រែទេ។</p>';
+      }
+    }
+  }
+
+  window.approveEdit = async function(editId) {
+    const result = await apiPost(`/api/edits/approve?id=${editId}`, { reviewedBy: localStorage.getItem('csl_admin_user') || 'admin' });
+    if (result.success) {
+      showToast('អាចខ្លាំង!', 'ឧបករណ៍កែប្រែត្រូវបានអាចខ្លាំងនឹងទៅកាន់អតិបរមា។');
+      refreshAdminPanel();
+      state.lastPollTime = null;
+      startRealTimePolling();
+    } else {
+      showToast('មិនអាចខ្លាំង', result.error || 'Unknown error');
+    }
+  };
+
+  window.rejectEdit = async function(editId) {
+    const result = await apiPost(`/api/edits/reject?id=${editId}`, { reviewedBy: localStorage.getItem('csl_admin_user') || 'admin' });
+    if (result.success) {
+      showToast('បានយកចោល', 'ឧបករណ៍កែប្រែត្រូវបានយកចោលហើយ។');
+      refreshAdminPanel();
+    } else {
+      showToast('មិនអាចយកចោល', result.error || 'Unknown error');
+    }
   };
 
   // DOM Elements Cache
@@ -1786,7 +2063,33 @@
     // 3. Save modifications to localStorage (both csl_modified_words and csl_custom_words)
     saveWordModifications(word.id, updates);
 
-    // 4. Exit edit mode
+    // 4. Submit to API (admin = publish immediately, visitor = pending approval)
+    const isAdmin = state.isAdmin;
+    const submittedBy = localStorage.getItem('csl_admin_user') || 'visitor';
+    const now = new Date().toISOString();
+
+    apiPost(`/api/signs/edit?id=${word.id}&isAdmin=${isAdmin}`, {
+      signId: word.id,
+      editType: 'update',
+      changes: updates,
+      isAdmin: isAdmin,
+      submittedBy: submittedBy,
+      submittedAt: now
+    }).then(result => {
+      if (result.success) {
+        if (isAdmin) {
+          showToast('បានបំពេញត្រូវបានលើកឡើងហើយ!', `ពាក្យ \"${word.wordKh}\" ត្រូវបានកែប្រែនឹងប្រើប្រាស់បានហើយ។`);
+        } else {
+          showToast('បានបញ្ជាក់ឧបករណ៍កែរោះ!', `ឧបករណ៍កែប្រែសម្រាប់ \"${word.wordKh}\" ត្រូវបានកែរោះដល់អធិបតីដើម្បីអាចខ្លាំង។`);
+        }
+      } else {
+        showToast('មិនអាចរក្សាទុក', result.error || 'Unknown error');
+      }
+    }).catch(err => {
+      showToast('មិនអាចអត់ទូទាតុង API', err.message || 'Network error');
+    });
+
+    // 5. Exit edit mode
     exitModalEditMode();
 
     // 5. Ensure word grid is activated & visible
@@ -2619,6 +2922,9 @@
     applyAccessibilitySettings();
     updateFavoritesBadge();
 
+    // Check for existing admin session
+    checkAdminSession();
+
     // Render Initial UI
     renderCategories();
     renderAlphabetBar();
@@ -2849,11 +3155,78 @@
     setupMediaEditEvents();
     setupKeyboardShortcuts();
 
+    // Admin Login Form Events
+    const adminLoginModal = document.getElementById('admin-login-modal');
+    const adminLoginForm = document.getElementById('admin-login-form');
+    const adminLoginCancel = document.getElementById('admin-login-cancel');
+    const adminUsername = document.getElementById('admin-username');
+    const adminPassword = document.getElementById('admin-password');
+    const adminLoginError = document.getElementById('admin-login-error');
+
+    // Open admin login modal when clicking admin badge
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('#admin-badge') && !state.isAdmin) {
+        e.preventDefault();
+        if (adminLoginModal) adminLoginModal.classList.remove('hidden');
+        if (adminLoginModal) adminLoginModal.classList.add('flex');
+        if (adminUsername) adminUsername.focus();
+      }
+    });
+
+    if (adminLoginForm) {
+      adminLoginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const username = adminUsername ? adminUsername.value : '';
+        const password = adminPassword ? adminPassword.value : '';
+        if (adminLogin(username, password)) {
+          if (adminLoginModal) {
+            adminLoginModal.classList.add('hidden');
+            adminLoginModal.classList.remove('flex');
+          }
+          if (adminUsername) adminUsername.value = '';
+          if (adminPassword) adminPassword.value = '';
+          if (adminLoginError) adminLoginError.classList.add('hidden');
+          // Start polling after login
+          startRealTimePolling();
+        } else {
+          if (adminLoginError) {
+            adminLoginError.classList.remove('hidden');
+            adminLoginError.textContent = 'ឈ្មោះអ្នកប្រើ ឬពាក្យសំងាត់មិនត្រឹមត្រូវ!';
+          }
+        }
+      });
+    }
+
+    if (adminLoginCancel) {
+      adminLoginCancel.addEventListener('click', () => {
+        if (adminLoginModal) {
+          adminLoginModal.classList.add('hidden');
+          adminLoginModal.classList.remove('flex');
+        }
+        if (adminLoginError) adminLoginError.classList.add('hidden');
+        if (adminUsername) adminUsername.value = '';
+        if (adminPassword) adminPassword.value = '';
+      });
+    }
+
+    // Close modal on outside click
+    if (adminLoginModal) {
+      adminLoginModal.addEventListener('click', (e) => {
+        if (e.target === adminLoginModal) {
+          adminLoginModal.classList.add('hidden');
+          adminLoginModal.classList.remove('flex');
+        }
+      });
+    }
+
     // Check URL hash for direct sign opening e.g. #sign=csl-drive-krasuong-baristhan
     if (window.location.hash && window.location.hash.includes('sign=')) {
       const signId = window.location.hash.split('sign=')[1].split('&')[0];
       if (signId) openDetailModal(signId);
     }
+
+    // Start real-time polling for updates
+    startRealTimePolling();
   }
 
   // --- CUSTOM WORD & BATCH IMPORT SYSTEM ---
@@ -3584,6 +3957,7 @@
   // Expose helpful controls to window for direct interaction
   window.cslOpenModal = openDetailModal;
   window.cslCloseModal = closeModal;
+  window.adminLogout = adminLogout;
 
   // Run on DOM Ready
   if (document.readyState === 'loading') {
