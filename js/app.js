@@ -2986,6 +2986,15 @@
     }
   }
 
+  // Trigger the Apps Script to scan the Drive folder for new image files
+  async function triggerDriveFolderSync(sheetsUrl) {
+    try {
+      await fetch('/api/proxy?url=' + encodeURIComponent(sheetsUrl + '?syncDrive=true'), { method: 'GET' });
+    } catch (e) {
+      console.warn('Drive folder sync trigger failed:', e);
+    }
+  }
+
   // --- INITIALIZATION ---
   // --- Load signs from Google Sheets (cloud sync for PC <-> phone) ---
   async function loadFromGoogleSheets(sheetsUrl) {
@@ -3070,6 +3079,8 @@
     const sheetsUrl = CSL_CONFIG.GOOGLE_SHEETS_API_URL || localStorage.getItem('csl_sheets_api_url');
     if (sheetsUrl) {
       loadFromGoogleSheets(sheetsUrl);
+      // Trigger Drive folder scan (new image files -> new words in the sheet)
+      triggerDriveFolderSync(sheetsUrl);
     }
 
     // --- Sync all existing words to Google Sheets (PC <-> phone cloud sync) ---

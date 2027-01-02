@@ -19,6 +19,10 @@
 
 function doGet(e) {
   try {
+    // Allow the web app to trigger a Drive folder scan (new image files -> new words)
+    if (e && e.parameter && e.parameter.syncDrive === 'true') {
+      syncDriveFolder();
+    }
     const sheet = getTargetSheet();
     const data = sheet.getDataRange().getValues();
     
@@ -148,14 +152,26 @@ function doGet(e) {
 function doPost(e) {
   try {
     const contents = JSON.parse(e.postData.contents);
-    const sheet = getTargetSheet();
-    const data = sheet.getDataRange().getValues();
-    const headers = data[0].map(h => String(h).trim());
-    const headerMap = mapHeaders(headers);
+    saveContentsToSheet(contents);
+    return jsonResponse({
+      success: true,
+      message: 'បានបញ្ចូលពាក្យថ្មីទៅក្នុង Google Sheets ជោគជ័យ!',
+      wordKh: contents.wordKh,
+      wordEn: contents.wordEn
+    });
+  } catch (err) {
+    return jsonResponse({
+      success: false,
+      error: err.message || String(err)
+    });
+  }
+}
 
-    const newRow = new Array(headers.length).fill('');
-    
-    setRowVal(newRow, headerMap, ['id', 'លេខកូដ'], contents.id || `csl-sheet-${Date.now()}`);
+// Build a sheet row from a contents object (fields come from the POST body)
+function buildWordRow(contents, headerMap, colCount) {
+  const newRow = new Array(colCount).fill('');
+  
+  setRowVal(newRow, headerMap, ['id', 'លេខកូដ'], contents.id || `csl-sheet-${Date.now()}`);
     setRowVal(newRow, headerMap, ['wordkh', 'word_kh', 'ពាក្យខ្មែរ'], contents.wordKh || '');
     setRowVal(newRow, headerMap, ['worden', 'word_en', 'ពាក្យអង់គ្លេស'], contents.wordEn || '');
     setRowVal(newRow, headerMap, ['phonetic', 'សូរសព្ទ'], contents.phonetic || '');
@@ -174,33 +190,96 @@ function doPost(e) {
     setRowVal(newRow, headerMap, ['level', 'កម្រិត'], contents.level || 'កម្រិតដំបូង (Beginner)');
     setRowVal(newRow, headerMap, ['popular', 'ពេញនិយម'], contents.popular ? 'TRUE' : 'FALSE');
 
-    // Upsert: if a row with this id already exists, update it instead of appending
-    let existingIdx = -1;
-    for (let i = 1; i < data.length; i++) {
-      const idVal = data[i][headerMap['id']];
-      if (idVal !== undefined && idVal !== null && String(idVal) === String(contents.id)) {
-        existingIdx = i;
-        break;
+  return newRow;
+}
+
+// Insert or update a row for the given contents (upsert by id)
+function saveContentsToSheet(contents) {
+  const sheet = getTargetSheet();
+  const data = sheet.getDataRange().getValues();
+  if (!data || data.length === 0) return false;
+  const headers = data[0].map(h => String(h).trim());
+  const headerMap = mapHeaders(headers);
+  const newRow = buildWordRow(contents, headerMap, headers.length);
+  // Upsert: if a row with this id already exists, update it instead of appending
+  let existingIdx = -1;
+  for (let i = 1; i < data.length; i++) {
+    const idVal = data[i][headerMap['id']];
+    if (idVal !== undefined && idVal !== null && String(idVal) === String(contents.id)) {
+      existingIdx = i;
+      break;
+    }
+  }
+  if (existingIdx !== -1) {
+    // Update the existing row in place
+    sheet.getRange(existingIdx + 1, 1, 1, headers.length).setValues([newRow]);
+  } else {
+    sheet.appendRow(newRow);
+  }
+  return true;
+}
+
+// Google Drive folder ID (folder containing sign images)
+const DRIVE_FOLDER_ID = '16xtkURzY-9rL22af01Rzj1dJW_gWKdag';
+
+/**
+ * Scan the Drive folder and add new image files as word entries
+ * (wordEn = filename without extension, image = the file).
+ * Triggered via doGet when ?syncDrive=true, or manually.
+ */
+function syncDriveFolder() {
+  try {
+    const folder = DriveApp.getFolderById(DRIVE_FOLDER_ID);
+    if (!folder) return;
+
+    // Collect existing image URLs from the sheet to avoid duplicates
+    const existingUrls = {};
+    const sheet = getTargetSheet();
+    const data = sheet.getDataRange().getValues();
+    if (data && data.length > 1) {
+      for (let i = 1; i < data.length; i++) {
+        const row = data[i];
+        for (let c = 0; c < row.length; c++) {
+          const v = row[c];
+          if (v && String(v).indexOf('googleusercontent.com/d/') !== -1) {
+            existingUrls[String(v)] = true;
+          }
+        }
       }
     }
-    if (existingIdx !== -1) {
-      // Update the existing row in place
-      sheet.getRange(existingIdx + 1, 1, 1, headers.length).setValues([newRow]);
-    } else {
-      sheet.appendRow(newRow);
-    }
 
-    return jsonResponse({
-      success: true,
-      message: 'បានបញ្ចូលពាក្យថ្មីទៅក្នុង Google Sheets ជោគជ័យ!',
-      wordKh: contents.wordKh,
-      wordEn: contents.wordEn
-    });
+    const files = folder.getFiles();
+    let added = 0;
+    while (files.hasNext()) {
+      const file = files.next();
+      if (!file.getId()) continue;
+      // Only handle image files
+      if (file.getMimeType && !file.getMimeType().toLowerCase().startsWith('image/')) continue;
+      const url = normalizeDriveImageUrl(file.getUrl());
+      if (!url || existingUrls[url]) continue;
+      const name = file.getName();
+      const wordEn = name.replace(/\.[^.]+$/, '');
+      if (!wordEn) continue;
+      const contents = {
+        id: 'csl-drive-' + file.getId(),
+        wordKh: '',
+        wordEn: wordEn,
+        phonetic: '',
+        category: 'daily',
+        consonant: wordEn.charAt(0) || 'ក',
+        realImageUrl: url,
+        drawingUrl: url,
+        image: url,
+        description: `សញ្ញាសម្រាប់ពាក្យ "${wordEn}" (Drive file: ${name})`,
+        level: 'កម្រិតដំបូង (Beginner)'
+      };
+      saveContentsToSheet(contents);
+      existingUrls[url] = true;
+      added++;
+    }
+    Logger.log('syncDriveFolder: added ' + added + ' new word(s) from Drive folder');
   } catch (err) {
-    return jsonResponse({
-      success: false,
-      error: err.message || String(err)
-    });
+    Logger.log('syncDriveFolder error: ' + err.message);
   }
 }
 
