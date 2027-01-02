@@ -2092,31 +2092,35 @@
     // --- Sync edited word to Google Sheets (PC <-> phone cloud sync) ---
     const sheetsUrl = CSL_CONFIG.GOOGLE_SHEETS_API_URL || localStorage.getItem('csl_sheets_api_url');
     if (sheetsUrl) {
-      fetch(sheetsUrl, {
+      fetch('/api/proxy', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          id: word.id,
-          wordKh: word.wordKh,
-          wordEn: word.wordEn,
-          phonetic: word.phonetic,
-          category: word.category,
-          consonant: word.consonant,
-          youtubeUrl: word.youtubeUrl || word.videoUrl || '',
-          videoUrl: word.videoUrl || '',
-          drawingUrl: word.drawingUrl || word.driveImageUrl || '',
-          driveImageUrl: word.driveImageUrl || word.drawingUrl || '',
-          realImageUrl: word.realImageUrl || word.image || '',
-          image: word.image || word.realImageUrl || '',
-          description: word.description,
-          handshape: word.handshape,
-          location: word.location,
-          movement: word.movement,
-          facialExpression: word.facialExpression,
-          exampleKh: word.exampleKh,
-          exampleEn: word.exampleEn,
-          level: word.level,
-          popular: !!word.popular
+          url: sheetsUrl,
+          method: 'POST',
+          body: {
+            id: word.id,
+            wordKh: word.wordKh,
+            wordEn: word.wordEn,
+            phonetic: word.phonetic,
+            category: word.category,
+            consonant: word.consonant,
+            youtubeUrl: word.youtubeUrl || word.videoUrl || '',
+            videoUrl: word.videoUrl || '',
+            drawingUrl: word.drawingUrl || word.driveImageUrl || '',
+            driveImageUrl: word.driveImageUrl || word.drawingUrl || '',
+            realImageUrl: word.realImageUrl || word.image || '',
+            image: word.image || word.realImageUrl || '',
+            description: word.description,
+            handshape: word.handshape,
+            location: word.location,
+            movement: word.movement,
+            facialExpression: word.facialExpression,
+            exampleKh: word.exampleKh,
+            exampleEn: word.exampleEn,
+            level: word.level,
+            popular: !!word.popular
+          }
         })
       }).catch(err => {
         console.warn('Google Sheets edit sync failed:', err);
@@ -3570,36 +3574,39 @@
       return;
     }
 
-    const proxyUrl = 'https://corsproxy.io/?=' + encodeURIComponent(sheetsUrl);
     const allWords = [...CSL_DICTIONARY];
     console.log('Syncing', allWords.length, 'words to Google Sheets...');
 
     allWords.forEach(sign => {
-      fetch(proxyUrl, {
+      fetch('/api/proxy', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          id: sign.id,
-          wordKh: sign.wordKh,
-          wordEn: sign.wordEn,
-          phonetic: sign.phonetic,
-          category: sign.category,
-          consonant: sign.consonant,
-          youtubeUrl: sign.youtubeUrl || sign.videoUrl || '',
-          videoUrl: sign.videoUrl || '',
-          drawingUrl: sign.drawingUrl || sign.driveImageUrl || '',
-          driveImageUrl: sign.driveImageUrl || sign.drawingUrl || '',
-          realImageUrl: sign.realImageUrl || sign.image || '',
-          image: sign.image || sign.realImageUrl || '',
-          description: sign.description,
-          handshape: sign.handshape,
-          location: sign.location,
-          movement: sign.movement,
-          facialExpression: sign.facialExpression,
-          exampleKh: sign.exampleKh,
-          exampleEn: sign.exampleEn,
-          level: sign.level,
-          popular: !!sign.popular
+          url: sheetsUrl,
+          method: 'POST',
+          body: {
+            id: sign.id,
+            wordKh: sign.wordKh,
+            wordEn: sign.wordEn,
+            phonetic: sign.phonetic,
+            category: sign.category,
+            consonant: sign.consonant,
+            youtubeUrl: sign.youtubeUrl || sign.videoUrl || '',
+            videoUrl: sign.videoUrl || '',
+            drawingUrl: sign.drawingUrl || sign.driveImageUrl || '',
+            driveImageUrl: sign.driveImageUrl || sign.drawingUrl || '',
+            realImageUrl: sign.realImageUrl || sign.image || '',
+            image: sign.image || sign.realImageUrl || '',
+            description: sign.description,
+            handshape: sign.handshape,
+            location: sign.location,
+            movement: sign.movement,
+            facialExpression: sign.facialExpression,
+            exampleKh: sign.exampleKh,
+            exampleEn: sign.exampleEn,
+            level: sign.level,
+            popular: !!sign.popular
+          }
         })
       }).catch(err => {
         console.warn('Google Sheets full sync failed for', sign.wordKh, err);

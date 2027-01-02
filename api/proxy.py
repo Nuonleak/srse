@@ -25,23 +25,36 @@ class handler(BaseHTTPRequestHandler):
 
     def _proxy(self, method, body):
         try:
-            # Parse body if it's a proxy request with url/method/body structure
             target_url = SHEETS_URL
             forward_body = body
-            
+
+            # Support GET-style proxying: /api/proxy?url=<target>
+            if '?' in self.path:
+                query = urllib.parse.parse_qs(self.path.split('?', 1)[1])
+                if 'url' in query:
+                    target_url = query['url'][0]
+                else:
+                    target_url = target_url + '?' + self.path.split('?', 1)[1]
+
+            # Support POST-style proxying: body is JSON {url, method, body}
             if body:
                 try:
                     parsed = json.loads(body)
                     if isinstance(parsed, dict) and 'url' in parsed:
                         target_url = parsed['url']
-                        forward_method = parsed.get('method', method)
-                        forward_body = json.dumps(parsed.get('body', {})).encode() if parsed.get('body') else body
-                        method = forward_method
-                except:
+                        method = parsed.get('method', method)
+                        inner_body = parsed.get('body')
+                        if inner_body is not None:
+                            if isinstance(inner_body, (dict, list)):
+                                forward_body = json.dumps(inner_body).encode()
+                            elif isinstance(inner_body, str):
+                                forward_body = inner_body.encode()
+                            else:
+                                forward_body = inner_body
+                        else:
+                            forward_body = None
+                except Exception:
                     pass
-
-            if '?' in self.path:
-                target_url = target_url + '?' + self.path.split('?', 1)[1]
 
             req = urllib.request.Request(target_url, data=forward_body, method=method)
             req.add_header('Content-Type', self.headers.get('Content-Type', 'application/json'))

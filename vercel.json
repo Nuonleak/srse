@@ -8,6 +8,8 @@
     { "src": "api/*.py", "use": "@vercel/python" }
   ],
   "routes": [
+    { "src": "/api/signs/(.*)", "dest": "/api/signs.py" },
+    { "src": "/api/edits/(.*)", "dest": "/api/edits.py" },
     { "src": "/api/(.*)", "dest": "/api/$1.py" },
     { "src": "/static/(.*)", "dest": "/$1" },
     { "src": "/(.*\\.(js|css|png|jpg|jpeg|gif|svg|ico|woff|woff2))", "dest": "/$1" },
