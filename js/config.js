@@ -14,7 +14,14 @@ const CSL_CONFIG = {
   ADMIN_USERNAME: 'admin',
   ADMIN_PASSWORD: 'admin123',
 
-  // Google Apps Script Web App URL (set this in the Add Word modal, or here)
-  // Example: 'https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec'
+  // ============================================================
+  // GOOGLE SHEETS CLOUD SYNC (AUTOMATIC - no user input needed)
+  // ============================================================
+  // Your Google Sheet ID (from your sheet URL)
+  GOOGLE_SHEET_ID: '16fFffVqkiOOEY0HobyBRryjzdatb-CUCET1NYtOW4nc',
+
+  // Google Apps Script Web App URL - SET THIS AFTER DEPLOYING APPS SCRIPT
+  // Format: 'https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec'
+  // Leave empty '' until you deploy the Apps Script (see instructions below)
   GOOGLE_SHEETS_API_URL: '',
 };

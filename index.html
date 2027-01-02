@@ -995,26 +995,18 @@
       <!-- Batch Import Content (Hidden by default) -->
       <div id="panel-add-batch" class="hidden space-y-4">
         
-        <!-- Google Sheets Direct Sync Section -->
+        <!-- Google Sheets Auto-Sync Section (Automatic - no user input needed) -->
         <div class="p-4 bg-gradient-to-br from-emerald-50 via-teal-50/50 to-blue-50/40 rounded-2xl border border-emerald-200 shadow-xs space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="font-bold text-xs text-emerald-950 flex items-center gap-1.5">
-              <span>📊</span>
-              <span>ទាញយកទិន្នន័យផ្ទាល់ពី Google Sheets (Live Sync)</span>
+              <span>☁️</span>
+              <span>ក្រោយអានឃើញទូទៅ Google Sheets (Auto-Sync)</span>
             </span>
-            <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold border border-emerald-200">Google Apps Script</span>
+            <span id="sheets-auto-sync-status" class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold border border-emerald-200">រសៀល</span>
           </div>
           <p class="text-[11px] text-emerald-900 leading-relaxed">
-            បញ្ចូលតំណភ្ជាប់ Web App URL ពី Google Apps Script ដើម្បីទាញយកពាក្យ និងវីដេអូ YouTube ទាំងអស់មកបង្ហាញលើគេហទំព័រដោយស្វ័យប្រវត្តិ៖
+            ទិន្នន័យនឹងត្រូវប្រើជាមួយគ្រប់គ្រងផ្ទាល់ពី Google Sheets ដោយស្វ័យប្រវត្តិ។ អ្នកមិនត្រូវកំណត់អ្នកទើប។
           </p>
-          <div class="flex flex-col sm:flex-row gap-2">
-            <input type="url" id="input-sheets-api-url" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-3.5 py-2 text-xs font-mono rounded-xl border border-emerald-200 bg-white focus:outline-none focus:border-emerald-600 shadow-2xs">
-            <button type="button" id="btn-sync-sheets" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs transition-all shrink-0 flex items-center justify-center gap-1.5 cursor-pointer active:scale-95">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-              <span>ទាញយកទិន្នន័យ (Sync)</span>
-            </button>
-          </div>
-          <div id="sheets-sync-status" class="hidden text-[11px] font-semibold text-emerald-800 flex items-center gap-1.5"></div>
         </div>
 
         <div class="p-4 bg-blue-50 rounded-2xl border border-blue-100 text-xs text-blue-900 leading-relaxed">

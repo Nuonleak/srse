@@ -3996,47 +3996,29 @@
       });
     }
 
-    // Google Sheets Live Sync Handler
-    const inputSheetsUrl = document.getElementById('input-sheets-api-url');
-    const btnSyncSheets = document.getElementById('btn-sync-sheets');
-    const syncStatus = document.getElementById('sheets-sync-status');
+    // Google Sheets Auto-Sync Handler (Fully Automatic - no user input needed)
+    const sheetsAutoStatus = document.getElementById('sheets-auto-sync-status');
+    const sheetsUrl = CSL_CONFIG.GOOGLE_SHEETS_API_URL;
 
-    if (inputSheetsUrl) {
-      const savedUrl = localStorage.getItem('csl_sheets_api_url') || '';
-      if (savedUrl) inputSheetsUrl.value = savedUrl;
-    }
-
-    if (btnSyncSheets && inputSheetsUrl) {
-      btnSyncSheets.addEventListener('click', async () => {
-        const url = inputSheetsUrl.value.trim();
-        if (!url) {
-          alert('សូមបញ្ចូលតំណភ្ជាប់ Google Apps Script Web App URL ជាមុនសិន!');
-          inputSheetsUrl.focus();
-          return;
+    async function autoSyncSheets() {
+      try {
+        if (sheetsAutoStatus) {
+          sheetsAutoStatus.textContent = 'កំពុងប្រើង...';
         }
 
-        localStorage.setItem('csl_sheets_api_url', url);
-        
-        btnSyncSheets.disabled = true;
-        btnSyncSheets.innerHTML = `
-          <svg class="w-3.5 h-3.5 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
-          <span>កំពុងទាញយក...</span>
-        `;
-        if (syncStatus) {
-          syncStatus.className = 'text-[11px] font-semibold text-blue-700 flex items-center gap-1.5';
-          syncStatus.textContent = 'កំពុងភ្ជាប់ទៅកាន់ Google Sheets...';
-          syncStatus.classList.remove('hidden');
-        }
-
-        try {
-          const res = await fetch(url);
-          if (!res.ok) throw new Error(`HTTP Error ${res.status}`);
+        const res = await fetch(sheetsUrl, {
+          method: 'GET',
+          headers: { 'Content-Type': 'application/json' }
+        });
+        if (!res.ok) throw new Error(`HTTP Error ${res.status}`);
           const json = await res.json();
           
           const items = Array.isArray(json) ? json : (json.data && Array.isArray(json.data) ? json.data : []);
           if (items.length === 0) {
-            alert('មិនមានទិន្នន័យពាក្យនៅក្នុង Google Sheets នោះទេ (ឬសន្លឹកកិច្ចការទទេ)!');
-            if (syncStatus) syncStatus.classList.add('hidden');
+            if (sheetsAutoStatus) {
+              sheetsAutoStatus.className = 'text-[10px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-bold border border-slate-200';
+              sheetsAutoStatus.textContent = 'ទទេ';
+            }
             return;
           }
 
@@ -4089,25 +4071,19 @@
           if (syncStatus) {
             syncStatus.className = 'text-[11px] font-semibold text-emerald-800 flex items-center gap-1.5';
             syncStatus.textContent = `✅ បានទាញយកជោគជ័យចំនួន ${newSigns.length} ពាក្យពី Google Sheets!`;
-          }
-          showToast('បានទាញយកទិន្នន័យជោគជ័យ!', `បានទាញយកទិន្នន័យចំនួន ${newSigns.length} ពាក្យពី Google Sheets!`);
-          closeAddModal();
 
         } catch (err) {
-          console.error("Sheets sync error:", err);
-          if (syncStatus) {
-            syncStatus.className = 'text-[11px] font-semibold text-red-600 flex items-center gap-1.5';
-            syncStatus.textContent = `❌ កំហុស៖ ${err.message}`;
+          console.warn('Auto-sync from Google Sheets failed:', err);
+          if (sheetsAutoStatus) {
+            sheetsAutoStatus.className = 'text-[10px] px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-bold border border-rose-200';
+            sheetsAutoStatus.textContent = 'កំហុស';
           }
-          alert('មិនអាចទាញយកទិន្នន័យពី Google Sheets បានទេ៖\n' + err.message + '\n\nសូមប្រាកដថាអ្នកបាន Deploy Web App ដោយជ្រើសរើស "Who has access: Anyone"។');
-        } finally {
-          btnSyncSheets.disabled = false;
-          btnSyncSheets.innerHTML = `
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-            <span>ទាញយកទិន្នន័យ (Sync)</span>
-          `;
+          }
         }
-      });
+      }
+
+      // Run auto-sync once on load
+      autoSyncSheets();
     }
   }
 
