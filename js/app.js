@@ -3346,7 +3346,7 @@
 
     // Open admin login modal when clicking admin badge
     document.addEventListener('click', (e) => {
-      if (e.target.closest('#admin-badge') && !state.isAdmin) {
+      if ((e.target.closest('#admin-badge') || e.target.closest('#btn-open-admin-login')) && !state.isAdmin) {
         e.preventDefault();
         if (adminLoginModal) adminLoginModal.classList.remove('hidden');
         if (adminLoginModal) adminLoginModal.classList.add('flex');
