@@ -121,6 +121,18 @@
     return false;
   }
 
+  function toggleHeaderMenu() {
+    var el = document.getElementById('nav-utilities');
+    if (!el) return;
+    if (el.classList.contains('hidden')) {
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    } else {
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+  }
+
   function adminLogout() {
     state.isAuthenticated = false;
     state.isAdmin = false;
@@ -4154,6 +4166,7 @@
     window.cslCloseModal = closeModal;
     window.openAddModal = openAddModal;
     window.adminLogout = adminLogout;
+    window.toggleHeaderMenu = toggleHeaderMenu;
   }
 
   // Run on DOM Ready

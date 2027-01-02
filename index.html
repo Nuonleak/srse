@@ -87,6 +87,9 @@
           </div>
         </a>
 
+        <!-- Mobile Header Menu (⋮) - toggles utility controls on small screens -->
+        <button type="button" id="btn-header-menu" onclick="if(window.toggleHeaderMenu) window.toggleHeaderMenu()" class="sm:hidden p-2.5 rounded-xl border border-slate-200/90 bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors cursor-pointer shrink-0" title="បើក/បិទធីង (More)">⋮</button>
+
         <!-- Desktop Quick Links Navigation -->
         <nav class="hidden md:flex items-center gap-1.5 lg:gap-2 text-xs sm:text-sm font-semibold text-slate-600">
           <a href="#" id="nav-home" class="px-3.5 py-2 rounded-xl text-blue-700 bg-gradient-to-r from-blue-50 to-indigo-50/70 font-bold border border-blue-100/90 shadow-2xs hover:bg-blue-100/80 transition-all whitespace-nowrap">
@@ -110,7 +113,7 @@
         </nav>
 
         <!-- Right Side Utility Controls (Accessibility, Favorites, Font) -->
-        <div class="flex items-center gap-1.5 sm:gap-2">
+        <div id="nav-utilities" class="hidden sm:flex items-center gap-1.5 sm:gap-2">
           
           <!-- Favorites Saved Words Pill -->
           <button type="button" id="nav-favorites" 
