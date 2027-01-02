@@ -164,6 +164,7 @@
       updateAdminUI();
       showToast('បានបញ្ជាកៈផ្ទាំងអាទិត្យដោយស្រុក!', `សូមស្វាគមន៍ ${user}។`);
     }
+    updateAdminUI();
   }
 
   function updateAdminUI() {
@@ -180,6 +181,19 @@
       document.getElementById('admin-user-display').textContent = localStorage.getItem('csl_admin_user') || 'Admin';
     } else if (adminBadge) {
       adminBadge.remove();
+    }
+
+    // Edit / Save / Cancel-Edit action buttons in the detail modal:
+    // edit button only for admins (save/cancel only shown in edit mode)
+    if (DOM.modalEditBtn) {
+      if (state.isAdmin) DOM.modalEditBtn.classList.remove('hidden');
+      else DOM.modalEditBtn.classList.add('hidden');
+    }
+    if (DOM.modalSaveBtn) {
+      DOM.modalSaveBtn.classList.add('hidden');
+    }
+    if (DOM.modalCancelEditBtn) {
+      DOM.modalCancelEditBtn.classList.add('hidden');
     }
 
     let adminMenuItem = document.getElementById('nav-admin-panel');
@@ -1979,7 +1993,10 @@
     state.isModalEditing = false;
 
     // Toggle top action bar buttons
-    if (DOM.modalEditBtn) DOM.modalEditBtn.classList.remove('hidden');
+    if (DOM.modalEditBtn) {
+      if (state.isAdmin) DOM.modalEditBtn.classList.remove('hidden');
+      else DOM.modalEditBtn.classList.add('hidden');
+    }
     if (DOM.modalSaveBtn) DOM.modalSaveBtn.classList.add('hidden');
     if (DOM.modalCancelEditBtn) DOM.modalCancelEditBtn.classList.add('hidden');
 
