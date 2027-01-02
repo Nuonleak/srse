@@ -3040,6 +3040,11 @@
       loadFromGoogleSheets(sheetsUrl);
     }
 
+    // --- Sync all existing words to Google Sheets (PC <-> phone cloud sync) ---
+    if (sheetsUrl) {
+      syncAllWordsToSheets();
+    }
+
     applyAccessibilitySettings();
     updateFavoritesBadge();
 
@@ -3551,6 +3556,51 @@
       console.error("Error saving custom words:", err);
     }
   }
+
+  // --- SYNC ALL EXISTING WORDS TO GOOGLE SHEETS (PC <-> phone cloud sync) ---
+  function syncAllWordsToSheets() {
+    const sheetsUrl = CSL_CONFIG.GOOGLE_SHEETS_API_URL || localStorage.getItem('csl_sheets_api_url');
+    if (!sheetsUrl) {
+      console.warn('No Google Sheets API URL configured, skipping full sync');
+      return;
+    }
+
+    const allWords = [...CSL_DICTIONARY];
+    console.log('Syncing', allWords.length, 'words to Google Sheets...');
+
+    allWords.forEach(sign => {
+      fetch(sheetsUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: sign.id,
+          wordKh: sign.wordKh,
+          wordEn: sign.wordEn,
+          phonetic: sign.phonetic,
+          category: sign.category,
+          consonant: sign.consonant,
+          youtubeUrl: sign.youtubeUrl || sign.videoUrl || '',
+          videoUrl: sign.videoUrl || '',
+          drawingUrl: sign.drawingUrl || sign.driveImageUrl || '',
+          driveImageUrl: sign.driveImageUrl || sign.drawingUrl || '',
+          realImageUrl: sign.realImageUrl || sign.image || '',
+          image: sign.image || sign.realImageUrl || '',
+          description: sign.description,
+          handshape: sign.handshape,
+          location: sign.location,
+          movement: sign.movement,
+          facialExpression: sign.facialExpression,
+          exampleKh: sign.exampleKh,
+          exampleEn: sign.exampleEn,
+          level: sign.level,
+          popular: !!sign.popular
+        })
+      }).catch(err => {
+        console.warn('Google Sheets full sync failed for', sign.wordKh, err);
+      });
+    });
+  }
+
 
   function openAddModal() {
     if (DOM.addWordModal) {
@@ -4080,8 +4130,9 @@
             sheetsAutoStatus.textContent = 'កំហុស';
           }
         }
+      }  // close autoSyncSheets try/catch
 
-      // Run auto-sync once on load
+      // Run auto-sync once on load (inside init, outside autoSyncSheets)
       autoSyncSheets();
 
     // Expose helpful controls to window for direct interaction
