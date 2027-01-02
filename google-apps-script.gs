@@ -239,6 +239,29 @@ const DRIVE_FOLDER_ID = '16xtkURzY-9rL22af01Rzj1dJW_gWKdag';
  * (wordEn = filename without extension, image = the file).
  * Triggered via doGet when ?syncDrive=true, or manually.
  */
+/**
+ * Recursively collect image files from a folder and all its subfolders.
+ */
+function collectDriveImageFiles(folder, out) {
+  try {
+    const files = folder.getFiles();
+    while (files.hasNext()) {
+      const file = files.next();
+      if (!file || !file.getId()) continue;
+      // Only handle image files
+      if (file.getMimeType && !file.getMimeType().toLowerCase().startsWith('image/')) continue;
+      out.push(file);
+    }
+    const subFolders = folder.getFolders();
+    while (subFolders.hasNext()) {
+      const sub = subFolders.next();
+      collectDriveImageFiles(sub, out);
+    }
+  } catch (err) {
+    Logger.log('collectDriveImageFiles error: ' + err.message);
+  }
+}
+
 function syncDriveFolder() {
   try {
     const folder = DriveApp.getFolderById(DRIVE_FOLDER_ID);
@@ -260,13 +283,13 @@ function syncDriveFolder() {
       }
     }
 
-    const files = folder.getFiles();
+    // Collect all image files recursively (files in subfolders included)
+    const files = [];
+    collectDriveImageFiles(folder, files);
     let added = 0;
-    while (files.hasNext()) {
-      const file = files.next();
+    for (let fi = 0; fi < files.length; fi++) {
+      const file = files[fi];
       if (!file.getId()) continue;
-      // Only handle image files
-      if (file.getMimeType && !file.getMimeType().toLowerCase().startsWith('image/')) continue;
       const url = normalizeDriveImageUrl(file.getUrl());
       if (!url || existingUrls[url]) continue;
       const name = file.getName();
