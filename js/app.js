@@ -4084,11 +4084,12 @@
       // Run auto-sync once on load
       autoSyncSheets();
 
-  // Expose helpful controls to window for direct interaction
-  window.cslOpenModal = openDetailModal;
-  window.cslCloseModal = closeModal;
-  window.openAddModal = openAddModal;
-  window.adminLogout = adminLogout;
+    // Expose helpful controls to window for direct interaction
+    window.cslOpenModal = openDetailModal;
+    window.cslCloseModal = closeModal;
+    window.openAddModal = openAddModal;
+    window.adminLogout = adminLogout;
+  }
 
   // Run on DOM Ready
   if (document.readyState === 'loading') {
