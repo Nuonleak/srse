@@ -2952,7 +2952,8 @@
   // --- Load signs from Google Sheets (cloud sync for PC <-> phone) ---
   async function loadFromGoogleSheets(sheetsUrl) {
     try {
-      const res = await fetch(sheetsUrl, {
+      const proxyUrl = 'https://corsproxy.io/?=' + encodeURIComponent(sheetsUrl);
+      const res = await fetch(proxyUrl, {
         method: 'GET',
         headers: { 'Content-Type': 'application/json' }
       });
@@ -3440,8 +3441,9 @@
     // --- Sync to Google Sheets (cloud sync for PC <-> phone) ---
     const sheetsUrl = CSL_CONFIG.GOOGLE_SHEETS_API_URL || localStorage.getItem('csl_sheets_api_url');
     if (sheetsUrl) {
+      const proxyUrl = 'https://corsproxy.io/?=' + encodeURIComponent(sheetsUrl);
       wordList.forEach(sign => {
-        fetch(sheetsUrl, {
+        fetch(proxyUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -3565,11 +3567,12 @@
       return;
     }
 
+    const proxyUrl = 'https://corsproxy.io/?=' + encodeURIComponent(sheetsUrl);
     const allWords = [...CSL_DICTIONARY];
     console.log('Syncing', allWords.length, 'words to Google Sheets...');
 
     allWords.forEach(sign => {
-      fetch(sheetsUrl, {
+      fetch(proxyUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -4056,7 +4059,8 @@
           sheetsAutoStatus.textContent = 'កំពុងប្រើង...';
         }
 
-        const res = await fetch(sheetsUrl, {
+        const proxyUrl = 'https://corsproxy.io/?=' + encodeURIComponent(sheetsUrl);
+        const res = await fetch(proxyUrl, {
           method: 'GET',
           headers: { 'Content-Type': 'application/json' }
         });
