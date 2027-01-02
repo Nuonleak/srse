@@ -2952,7 +2952,7 @@
   // --- Load signs from Google Sheets (cloud sync for PC <-> phone) ---
   async function loadFromGoogleSheets(sheetsUrl) {
     try {
-      const proxyUrl = 'https://corsproxy.io/?=' + encodeURIComponent(sheetsUrl);
+      const proxyUrl = '/api/proxy?url=' + encodeURIComponent(sheetsUrl);
       const res = await fetch(proxyUrl, {
         method: 'GET',
         headers: { 'Content-Type': 'application/json' }
@@ -3441,33 +3441,36 @@
     // --- Sync to Google Sheets (cloud sync for PC <-> phone) ---
     const sheetsUrl = CSL_CONFIG.GOOGLE_SHEETS_API_URL || localStorage.getItem('csl_sheets_api_url');
     if (sheetsUrl) {
-      const proxyUrl = 'https://corsproxy.io/?=' + encodeURIComponent(sheetsUrl);
       wordList.forEach(sign => {
-        fetch(proxyUrl, {
+        fetch('/api/proxy', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            id: sign.id,
-            wordKh: sign.wordKh,
-            wordEn: sign.wordEn,
-            phonetic: sign.phonetic,
-            category: sign.category,
-            consonant: sign.consonant,
-            youtubeUrl: sign.youtubeUrl || sign.videoUrl || '',
-            videoUrl: sign.videoUrl || '',
-            drawingUrl: sign.drawingUrl || sign.driveImageUrl || '',
-            driveImageUrl: sign.driveImageUrl || sign.drawingUrl || '',
-            realImageUrl: sign.realImageUrl || sign.image || '',
-            image: sign.image || sign.realImageUrl || '',
-            description: sign.description,
-            handshape: sign.handshape,
-            location: sign.location,
-            movement: sign.movement,
-            facialExpression: sign.facialExpression,
-            exampleKh: sign.exampleKh,
-            exampleEn: sign.exampleEn,
-            level: sign.level,
-            popular: !!sign.popular
+            url: sheetsUrl,
+            method: 'POST',
+            body: {
+              id: sign.id,
+              wordKh: sign.wordKh,
+              wordEn: sign.wordEn,
+              phonetic: sign.phonetic,
+              category: sign.category,
+              consonant: sign.consonant,
+              youtubeUrl: sign.youtubeUrl || sign.videoUrl || '',
+              videoUrl: sign.videoUrl || '',
+              drawingUrl: sign.drawingUrl || sign.driveImageUrl || '',
+              driveImageUrl: sign.driveImageUrl || sign.drawingUrl || '',
+              realImageUrl: sign.realImageUrl || sign.image || '',
+              image: sign.image || sign.realImageUrl || '',
+              description: sign.description,
+              handshape: sign.handshape,
+              location: sign.location,
+              movement: sign.movement,
+              facialExpression: sign.facialExpression,
+              exampleKh: sign.exampleKh,
+              exampleEn: sign.exampleEn,
+              level: sign.level,
+              popular: !!sign.popular
+            }
           })
         }).catch(err => {
           console.warn('Google Sheets sync failed for', sign.wordKh, err);
@@ -4059,7 +4062,7 @@
           sheetsAutoStatus.textContent = 'កំពុងប្រើង...';
         }
 
-        const proxyUrl = 'https://corsproxy.io/?=' + encodeURIComponent(sheetsUrl);
+        const proxyUrl = '/api/proxy?url=' + encodeURIComponent(sheetsUrl);
         const res = await fetch(proxyUrl, {
           method: 'GET',
           headers: { 'Content-Type': 'application/json' }
