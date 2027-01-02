@@ -35,6 +35,9 @@
     pollingIntervalId: null
   };
 
+  // Ids of words already known to exist in the Google Sheet (prevents duplicate appends)
+  const cslSheetWordIds = new Set();
+
   // --- API HELPER FUNCTIONS ---
   async function apiGet(endpoint) {
     try {
@@ -2103,7 +2106,7 @@
 
     // --- Sync edited word to Google Sheets (PC <-> phone cloud sync) ---
     const sheetsUrl = CSL_CONFIG.GOOGLE_SHEETS_API_URL || localStorage.getItem('csl_sheets_api_url');
-    if (sheetsUrl) {
+    if (sheetsUrl && !cslSheetWordIds.has(word.id)) {
       fetch('/api/proxy', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -3024,6 +3027,7 @@
           fromSheets: true
         };
         newSigns.push(sign);
+        cslSheetWordIds.add(sign.id);
       });
 
       if (newSigns.length > 0) {
@@ -3469,6 +3473,8 @@
     const sheetsUrl = CSL_CONFIG.GOOGLE_SHEETS_API_URL || localStorage.getItem('csl_sheets_api_url');
     if (sheetsUrl) {
       wordList.forEach(sign => {
+        if (cslSheetWordIds.has(sign.id)) return; // already in the sheet
+        cslSheetWordIds.add(sign.id);
         fetch('/api/proxy', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -3598,10 +3604,9 @@
     }
 
     // Fetch existing sheet words so we don't append duplicate rows
-    let existingIds = new Set();
     try {
       const items = await fetchSheetWords(sheetsUrl);
-      items.forEach(item => { if (item && item.id) existingIds.add(item.id); });
+      items.forEach(item => { if (item && item.id) cslSheetWordIds.add(item.id); });
     } catch (e) {
       console.warn('Could not load existing sheet words:', e);
     }
@@ -3610,7 +3615,8 @@
     console.log('Syncing', allWords.length, 'words to Google Sheets...');
 
     allWords.forEach(sign => {
-      if (existingIds.has(sign.id)) return; // already in the sheet
+      if (cslSheetWordIds.has(sign.id)) return; // already in the sheet
+      cslSheetWordIds.add(sign.id); // mark as queued to avoid duplicate concurrent syncs
       fetch('/api/proxy', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
