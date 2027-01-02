@@ -4068,9 +4068,10 @@
             saveCustomWordsBatch(newSigns);
           }
 
-          if (syncStatus) {
-            syncStatus.className = 'text-[11px] font-semibold text-emerald-800 flex items-center gap-1.5';
-            syncStatus.textContent = `✅ បានទាញយកជោគជ័យចំនួន ${newSigns.length} ពាក្យពី Google Sheets!`;
+          if (sheetsAutoStatus) {
+            sheetsAutoStatus.className = 'text-[11px] font-semibold text-emerald-800 flex items-center gap-1.5';
+            sheetsAutoStatus.textContent = `✅ បានទាញយកជោគជ័យចំនួន ${newSigns.length} ពាក្យពី Google Sheets!`;
+          }
 
         } catch (err) {
           console.warn('Auto-sync from Google Sheets failed:', err);
@@ -4078,14 +4079,10 @@
             sheetsAutoStatus.className = 'text-[10px] px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-bold border border-rose-200';
             sheetsAutoStatus.textContent = 'កំហុស';
           }
-          }
         }
-      }
 
       // Run auto-sync once on load
       autoSyncSheets();
-    }
-  }
 
   // Expose helpful controls to window for direct interaction
   window.cslOpenModal = openDetailModal;
