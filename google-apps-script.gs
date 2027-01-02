@@ -174,7 +174,21 @@ function doPost(e) {
     setRowVal(newRow, headerMap, ['level', 'កម្រិត'], contents.level || 'កម្រិតដំបូង (Beginner)');
     setRowVal(newRow, headerMap, ['popular', 'ពេញនិយម'], contents.popular ? 'TRUE' : 'FALSE');
 
-    sheet.appendRow(newRow);
+    // Upsert: if a row with this id already exists, update it instead of appending
+    let existingIdx = -1;
+    for (let i = 1; i < data.length; i++) {
+      const idVal = data[i][headerMap['id']];
+      if (idVal !== undefined && idVal !== null && String(idVal) === String(contents.id)) {
+        existingIdx = i;
+        break;
+      }
+    }
+    if (existingIdx !== -1) {
+      // Update the existing row in place
+      sheet.getRange(existingIdx + 1, 1, 1, headers.length).setValues([newRow]);
+    } else {
+      sheet.appendRow(newRow);
+    }
 
     return jsonResponse({
       success: true,
@@ -191,6 +205,38 @@ function doPost(e) {
 }
 
 // ----------------- HELPER FUNCTIONS -----------------
+
+/**
+ * Remove duplicate rows (same id) from the target sheet, keeping the first occurrence.
+ * Run from the Apps Script editor (bound to the spreadsheet) to clean existing duplicates.
+ */
+function cleanDuplicateRows() {
+  try {
+    const sheet = getTargetSheet();
+    const data = sheet.getDataRange().getValues();
+    if (data.length < 2) return;
+    const headers = data[0].map(h => String(h).trim());
+    const headerMap = mapHeaders(headers);
+    const idIdx = headerMap['id'];
+    if (idIdx === undefined || idIdx === null) return;
+
+    const seen = {};
+    const rowsToDelete = [];
+    for (let i = 1; i < data.length; i++) {
+      const key = data[i][idIdx];
+      if (key === undefined || key === null || seen[key]) {
+        rowsToDelete.push(i); // delete row i+1 (1-based)
+      } else {
+        seen[key] = true;
+      }
+    }
+    // Delete from bottom up to preserve row numbers of earlier rows
+    rowsToDelete.sort(function(a, b) { return b - a; });
+    rowsToDelete.forEach(function(i) { sheet.deleteRow(i + 1); });
+  } catch (err) {
+    Logger.log('cleanDuplicateRows error: ' + err.message);
+  }
+}
 
 function getTargetSheet() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();

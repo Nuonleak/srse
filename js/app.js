@@ -2964,19 +2964,30 @@
     }
   }
 
-  // --- INITIALIZATION ---
-  // --- Load signs from Google Sheets (cloud sync for PC <-> phone) ---
-  async function loadFromGoogleSheets(sheetsUrl) {
+  // Fetch all word items from the Google Sheets API (via the Vercel proxy)
+  async function fetchSheetWords(sheetsUrl) {
     try {
       const proxyUrl = '/api/proxy?url=' + encodeURIComponent(sheetsUrl);
       const res = await fetch(proxyUrl, {
         method: 'GET',
         headers: { 'Content-Type': 'application/json' }
       });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      if (!res.ok) return [];
       const json = await res.json();
+      if (Array.isArray(json)) return json;
+      if (json && Array.isArray(json.data)) return json.data;
+      return [];
+    } catch (e) {
+      console.warn('Could not fetch sheet words:', e);
+      return [];
+    }
+  }
 
-      const items = Array.isArray(json) ? json : (json.data && Array.isArray(json.data) ? json.data : []);
+  // --- INITIALIZATION ---
+  // --- Load signs from Google Sheets (cloud sync for PC <-> phone) ---
+  async function loadFromGoogleSheets(sheetsUrl) {
+    try {
+      const items = await fetchSheetWords(sheetsUrl);
       if (items.length === 0) return;
 
       const newSigns = [];
@@ -3579,17 +3590,27 @@
   }
 
   // --- SYNC ALL EXISTING WORDS TO GOOGLE SHEETS (PC <-> phone cloud sync) ---
-  function syncAllWordsToSheets() {
+  async function syncAllWordsToSheets() {
     const sheetsUrl = CSL_CONFIG.GOOGLE_SHEETS_API_URL || localStorage.getItem('csl_sheets_api_url');
     if (!sheetsUrl) {
       console.warn('No Google Sheets API URL configured, skipping full sync');
       return;
     }
 
+    // Fetch existing sheet words so we don't append duplicate rows
+    let existingIds = new Set();
+    try {
+      const items = await fetchSheetWords(sheetsUrl);
+      items.forEach(item => { if (item && item.id) existingIds.add(item.id); });
+    } catch (e) {
+      console.warn('Could not load existing sheet words:', e);
+    }
+
     const allWords = [...CSL_DICTIONARY];
     console.log('Syncing', allWords.length, 'words to Google Sheets...');
 
     allWords.forEach(sign => {
+      if (existingIds.has(sign.id)) return; // already in the sheet
       fetch('/api/proxy', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
