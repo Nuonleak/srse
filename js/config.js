@@ -20,8 +20,6 @@ const CSL_CONFIG = {
   // Your Google Sheet ID (from your sheet URL)
   GOOGLE_SHEET_ID: '16fFffVqkiOOEY0HobyBRryjzdatb-CUCET1NYtOW4nc',
 
-  // Google Apps Script Web App URL - SET THIS AFTER DEPLOYING APPS SCRIPT
-  // Format: 'https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec'
-  // Leave empty '' until you deploy the Apps Script (see instructions below)
-  GOOGLE_SHEETS_API_URL: '',
+  // Google Apps Script Web App URL - Auto-synced with your Google Sheet
+  GOOGLE_SHEETS_API_URL: 'https://script.google.com/macros/s/AKfycbxG2Lz9sh7UzNZoeiSfphyp8PHsikhzf7VJ3D-6HT5uO6HOhH1jQ7VyxH7k3RFl3Ptl/exec',
 };

@@ -4090,6 +4090,7 @@
   // Expose helpful controls to window for direct interaction
   window.cslOpenModal = openDetailModal;
   window.cslCloseModal = closeModal;
+  window.openAddModal = openAddModal;
   window.adminLogout = adminLogout;
 
   // Run on DOM Ready
