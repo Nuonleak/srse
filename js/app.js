@@ -6,6 +6,9 @@
 (function () {
   'use strict';
 
+  // Word grid pagination: number of cards revealed per "Load more" click
+  const WORD_GRID_PAGE_STEP = 20;
+
   // Application State
   const state = {
     searchQuery: '',
@@ -27,6 +30,7 @@
     filterPopularOnly: false,
     filterFavoritesOnly: false,
     showWordGrid: false,
+    wordGridVisibleCount: WORD_GRID_PAGE_STEP,
     isModalEditing: false,
     toastTimer: null,
     isAuthenticated: false,
@@ -358,6 +362,8 @@
     DOM.categoryContainer = document.getElementById('category-filter-container');
     DOM.dictionaryContent = document.getElementById('dictionary-content');
     DOM.wordGrid = document.getElementById('word-grid');
+    DOM.wordGridLoadMore = document.getElementById('word-grid-load-more');
+    DOM.btnLoadMoreWords = document.getElementById('btn-load-more-words');
     DOM.resultsCount = document.getElementById('results-count');
     DOM.activeFilterBadges = document.getElementById('active-filter-badges');
     DOM.emptyState = document.getElementById('empty-state');
@@ -1463,6 +1469,7 @@
       if (DOM.dictionaryContent) DOM.dictionaryContent.classList.add('hidden');
       if (DOM.wordGridResultsHeader) DOM.wordGridResultsHeader.classList.add('hidden');
       DOM.wordGrid.classList.add('hidden');
+      if (DOM.wordGridLoadMore) DOM.wordGridLoadMore.classList.add('hidden');
       if (DOM.emptyState) DOM.emptyState.classList.add('hidden');
       return;
     }
@@ -1471,6 +1478,13 @@
     if (DOM.wordGridResultsHeader) DOM.wordGridResultsHeader.classList.remove('hidden');
 
     const filtered = getFilteredWords();
+
+    // Reset pagination when the result set changes (new search/filter)
+    const filteredKey = filtered.map(w => w.id).join(',');
+    if (filteredKey !== state._wordGridFilteredKey) {
+      state.wordGridVisibleCount = WORD_GRID_PAGE_STEP;
+      state._wordGridFilteredKey = filteredKey;
+    }
 
     // Update Result count and badge
     if (DOM.resultsCount) {
@@ -1482,6 +1496,7 @@
 
     if (filtered.length === 0) {
       DOM.wordGrid.classList.add('hidden');
+      if (DOM.wordGridLoadMore) DOM.wordGridLoadMore.classList.add('hidden');
       if (DOM.emptyState) DOM.emptyState.classList.remove('hidden');
       return;
     }
@@ -1489,7 +1504,7 @@
     DOM.wordGrid.classList.remove('hidden');
     if (DOM.emptyState) DOM.emptyState.classList.add('hidden');
 
-    DOM.wordGrid.innerHTML = filtered.map(word => {
+    DOM.wordGrid.innerHTML = filtered.slice(0, state.wordGridVisibleCount).map(word => {
       const cat = CSL_CATEGORIES.find(c => c.id === word.category) || {};
       const isFav = state.favorites.includes(word.id);
       const svgIllustration = generateGestureIllustration(word.gestureType, word.wordKh, cat.color || '#1E40AF', false);
@@ -1591,6 +1606,15 @@
         </article>
       `;
     }).join('');
+
+    // Toggle "Load More" button visibility
+    if (DOM.wordGridLoadMore) {
+      if (state.wordGridVisibleCount < filtered.length) {
+        DOM.wordGridLoadMore.classList.remove('hidden');
+      } else {
+        DOM.wordGridLoadMore.classList.add('hidden');
+      }
+    }
 
     // Attach card click handlers
     DOM.wordGrid.querySelectorAll('[data-open-id]').forEach(el => {
@@ -3158,6 +3182,14 @@
         }
         renderWordGrid();
         DOM.searchInput.focus();
+      });
+    }
+
+    // Word grid "Load More" button
+    if (DOM.btnLoadMoreWords) {
+      DOM.btnLoadMoreWords.addEventListener('click', () => {
+        state.wordGridVisibleCount += WORD_GRID_PAGE_STEP;
+        renderWordGrid();
       });
     }
 
