@@ -53,15 +53,6 @@ class handler(BaseHTTPRequestHandler):
             })
             return
 
-        if path.startswith('/api/signs/') and len(path.split('/')) == 4:
-            sign_id = path.split('/')[-1]
-            sign = data.get('signs', {}).get(sign_id)
-            if sign:
-                send_json(self, 200, {"success": True, "sign": sign})
-            else:
-                send_json(self, 404, {"success": False, "error": "Sign not found"})
-            return
-
         if path == '/api/signs/changes':
             since = query.get('since', [None])[0]
             last_updated = data.get('meta', {}).get('lastUpdated', '')
@@ -72,6 +63,15 @@ class handler(BaseHTTPRequestHandler):
                 "hasChanges": since is None or since != last_updated,
                 "pendingCount": pending_count
             })
+            return
+
+        if path.startswith('/api/signs/') and len(path.split('/')) == 4:
+            sign_id = path.split('/')[-1]
+            sign = data.get('signs', {}).get(sign_id)
+            if sign:
+                send_json(self, 200, {"success": True, "sign": sign})
+            else:
+                send_json(self, 404, {"success": False, "error": "Sign not found"})
             return
 
         send_json(self, 404, {"success": False, "error": "Not found"})
