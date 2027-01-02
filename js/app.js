@@ -38,6 +38,15 @@
   // Ids of words already known to exist in the Google Sheet (prevents duplicate appends)
   const cslSheetWordIds = new Set();
 
+  // Returns true if the current user is admin; shows a toast otherwise
+  function requireAdmin() {
+    if (!state.isAdmin) {
+      showToast('Admin only', 'Only admin can add or edit words');
+      return false;
+    }
+    return true;
+  }
+
   // --- API HELPER FUNCTIONS ---
   async function apiGet(endpoint) {
     try {
@@ -1904,6 +1913,7 @@
 
   // --- MODAL EDIT & SAVE ENGINE ---
   function enterModalEditMode() {
+    if (!requireAdmin()) return;
     if (!state.currentWord) return;
     state.isModalEditing = true;
     const word = state.currentWord;
@@ -2000,6 +2010,7 @@
   }
 
   function handleQuickEdit(panelName) {
+    if (!requireAdmin()) return;
     if (!state.isModalEditing) {
       enterModalEditMode();
     }
@@ -2016,6 +2027,7 @@
   }
 
   function saveModalChanges() {
+    if (!requireAdmin()) return;
     const word = state.currentWord;
     if (!word) return;
 
@@ -3473,11 +3485,13 @@
   }
 
   function saveCustomWord(newWord) {
+    if (!requireAdmin()) return;
     if (!newWord) return;
     saveCustomWordsBatch([newWord]);
   }
 
   function saveCustomWordsBatch(wordList) {
+    if (!requireAdmin()) return;
     if (!Array.isArray(wordList) || wordList.length === 0) return;
 
     // --- Sync to Google Sheets (cloud sync for PC <-> phone) ---
@@ -3666,6 +3680,7 @@
 
 
   function openAddModal() {
+    if (!requireAdmin()) return;
     if (DOM.addWordModal) {
       DOM.addWordModal.classList.remove('hidden');
       DOM.addWordModal.classList.add('flex');
@@ -3963,6 +3978,7 @@
     // Submit single sign form
     if (DOM.formAddWord) {
       DOM.formAddWord.addEventListener('submit', (e) => {
+        if (!requireAdmin()) return;
         e.preventDefault();
         const wordKh = document.getElementById('add-word-kh').value.trim();
         const wordEn = document.getElementById('add-word-en').value.trim();
@@ -4023,6 +4039,7 @@
     // Batch JSON Import
     if (DOM.btnSubmitBatchImport && DOM.batchImportTextarea) {
       DOM.btnSubmitBatchImport.addEventListener('click', () => {
+        if (!requireAdmin()) return;
         const raw = DOM.batchImportTextarea.value.trim();
         if (!raw) {
           alert('សូមបញ្ចូលទិន្នន័យ JSON ឬបញ្ជីពាក្យជាមុនសិន!');

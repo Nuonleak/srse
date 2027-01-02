@@ -21,6 +21,8 @@ function doGet(e) {
   try {
     // Allow the web app to trigger a Drive folder scan (new image files -> new words)
     if (e && e.parameter && e.parameter.syncDrive === 'true') {
+      setupTriggers();
+      cleanDuplicateRows();
       syncDriveFolder();
     }
     const sheet = getTargetSheet();
@@ -217,6 +219,16 @@ function saveContentsToSheet(contents) {
     sheet.appendRow(newRow);
   }
   return true;
+}
+
+// Create a time-driven trigger (every 5 minutes) so the Drive folder
+// is scanned automatically even if the web is not open.
+function setupTriggers() {
+  const existing = ScriptApp.getProjectTriggers();
+  for (let i = 0; i < existing.length; i++) {
+    if (existing[i].getHandlerFunction() === 'syncDriveFolder') return;
+  }
+  ScriptApp.newTrigger('syncDriveFolder').timeBased().everyMinutes(5).create();
 }
 
 // Google Drive folder ID (folder containing sign images)
