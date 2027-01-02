@@ -190,7 +190,7 @@
       adminPanel.id = 'admin-panel-modal';
       adminPanel.className = 'hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/75 backdrop-blur-md items-center justify-center p-4';
       adminPanel.innerHTML = `
-        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden border border-slate-200/90">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-y-auto border border-slate-200/90">
           <div class="px-6 py-4 bg-amber-600 text-white rounded-t-3xl flex items-center justify-between">
             <h2 class="text-xl font-bold flex items-center gap-2">⚙️ ផ្នែកគ្រប់គ្រង (Admin Panel)</h2>
             <button onclick="closeAdminPanel()" class="text-white hover:text-amber-100 font-bold text-xl">&times;</button>

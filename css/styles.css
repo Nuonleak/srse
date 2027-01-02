@@ -323,3 +323,10 @@ body.high-contrast .category-kpi-card span {
     border: 1px solid #CBD5E1 !important;
   }
 }
+
+/* Hide floating action buttons (➕ Add Word, admin logout, toast) while a modal overlay is open */
+body.csl-modal-open .btn-fab-add-word,
+body.csl-modal-open #admin-logout-btn,
+body.csl-modal-open #csl-toast {
+  display: none;
+}
