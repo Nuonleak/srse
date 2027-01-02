@@ -6,8 +6,8 @@
 (function () {
   'use strict';
 
-  // Word grid pagination: number of cards revealed per "Load more" click
-  const WORD_GRID_PAGE_STEP = 20;
+  // Word grid pagination
+  const WORD_GRID_PAGE_SIZE = 20;
 
   // Application State
   const state = {
@@ -30,7 +30,7 @@
     filterPopularOnly: false,
     filterFavoritesOnly: false,
     showWordGrid: false,
-    wordGridVisibleCount: WORD_GRID_PAGE_STEP,
+    wordGridPage: 1,
     isModalEditing: false,
     toastTimer: null,
     isAuthenticated: false,
@@ -362,8 +362,7 @@
     DOM.categoryContainer = document.getElementById('category-filter-container');
     DOM.dictionaryContent = document.getElementById('dictionary-content');
     DOM.wordGrid = document.getElementById('word-grid');
-    DOM.wordGridLoadMore = document.getElementById('word-grid-load-more');
-    DOM.btnLoadMoreWords = document.getElementById('btn-load-more-words');
+    DOM.wordGridPagination = document.getElementById('word-grid-pagination');
     DOM.resultsCount = document.getElementById('results-count');
     DOM.activeFilterBadges = document.getElementById('active-filter-badges');
     DOM.emptyState = document.getElementById('empty-state');
@@ -1461,6 +1460,40 @@
     });
   }
 
+  /**
+   * Build the pagination footer HTML for the word grid.
+   * Shows prev/next buttons and one numbered button per page.
+   */
+  function buildWordGridPaginationHtml(totalPages, currentPage) {
+
+    let html = '';
+
+    // Prev button (disabled on first page)
+    if (currentPage > 1) {
+      html += `<button type="button" data-page="${currentPage - 1}" class="px-3 py-1.5 rounded-xl text-sm font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 transition-colors">‹</button>`;
+    } else {
+      html += `<button type="button" disabled class="px-3 py-1.5 rounded-xl text-sm font-semibold text-slate-300 bg-slate-50 cursor-default">‹</button>`;
+    }
+
+    // Numbered page buttons
+    for (let p = 1; p <= totalPages; p++) {
+      if (p === currentPage) {
+        html += `<button type="button" data-page="${p}" class="px-3 py-1.5 rounded-xl text-sm font-semibold bg-amber-500 text-white">${p}</button>`;
+      } else {
+        html += `<button type="button" data-page="${p}" class="px-3 py-1.5 rounded-xl text-sm font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 transition-colors">${p}</button>`;
+      }
+    }
+
+    // Next button (disabled on last page)
+    if (currentPage < totalPages) {
+      html += `<button type="button" data-page="${currentPage + 1}" class="px-3 py-1.5 rounded-xl text-sm font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 transition-colors">›</button>`;
+    } else {
+      html += `<button type="button" disabled class="px-3 py-1.5 rounded-xl text-sm font-semibold text-slate-300 bg-slate-50 cursor-default">›</button>`;
+    }
+
+    return html;
+  }
+
   // Render Word Cards Grid
   function renderWordGrid() {
     if (!DOM.wordGrid) return;
@@ -1469,7 +1502,7 @@
       if (DOM.dictionaryContent) DOM.dictionaryContent.classList.add('hidden');
       if (DOM.wordGridResultsHeader) DOM.wordGridResultsHeader.classList.add('hidden');
       DOM.wordGrid.classList.add('hidden');
-      if (DOM.wordGridLoadMore) DOM.wordGridLoadMore.classList.add('hidden');
+      if (DOM.wordGridPagination) DOM.wordGridPagination.classList.add('hidden');
       if (DOM.emptyState) DOM.emptyState.classList.add('hidden');
       return;
     }
@@ -1482,7 +1515,7 @@
     // Reset pagination when the result set changes (new search/filter)
     const filteredKey = filtered.map(w => w.id).join(',');
     if (filteredKey !== state._wordGridFilteredKey) {
-      state.wordGridVisibleCount = WORD_GRID_PAGE_STEP;
+      state.wordGridPage = 1;
       state._wordGridFilteredKey = filteredKey;
     }
 
@@ -1496,7 +1529,7 @@
 
     if (filtered.length === 0) {
       DOM.wordGrid.classList.add('hidden');
-      if (DOM.wordGridLoadMore) DOM.wordGridLoadMore.classList.add('hidden');
+      if (DOM.wordGridPagination) DOM.wordGridPagination.classList.add('hidden');
       if (DOM.emptyState) DOM.emptyState.classList.remove('hidden');
       return;
     }
@@ -1504,7 +1537,13 @@
     DOM.wordGrid.classList.remove('hidden');
     if (DOM.emptyState) DOM.emptyState.classList.add('hidden');
 
-    DOM.wordGrid.innerHTML = filtered.slice(0, state.wordGridVisibleCount).map(word => {
+    // Current page (1-based); reset handled above when result set changes
+    const totalPages = Math.ceil(filtered.length / WORD_GRID_PAGE_SIZE);
+    const page = Math.min(Math.max(state.wordGridPage || 1, 1), totalPages || 1);
+    const startIdx = (page - 1) * WORD_GRID_PAGE_SIZE;
+    const endIdx = Math.min(startIdx + WORD_GRID_PAGE_SIZE, filtered.length);
+
+    DOM.wordGrid.innerHTML = filtered.slice(startIdx, endIdx).map(word => {
       const cat = CSL_CATEGORIES.find(c => c.id === word.category) || {};
       const isFav = state.favorites.includes(word.id);
       const svgIllustration = generateGestureIllustration(word.gestureType, word.wordKh, cat.color || '#1E40AF', false);
@@ -1607,13 +1646,23 @@
       `;
     }).join('');
 
-    // Toggle "Load More" button visibility
-    if (DOM.wordGridLoadMore) {
-      if (state.wordGridVisibleCount < filtered.length) {
-        DOM.wordGridLoadMore.classList.remove('hidden');
+    // Render pagination footer (page number buttons)
+    if (DOM.wordGridPagination) {
+      if (totalPages > 1) {
+        DOM.wordGridPagination.classList.remove('hidden');
+        DOM.wordGridPagination.innerHTML = buildWordGridPaginationHtml(totalPages, page);
       } else {
-        DOM.wordGridLoadMore.classList.add('hidden');
+        DOM.wordGridPagination.classList.add('hidden');
       }
+      DOM.wordGridPagination.querySelectorAll('[data-page]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = parseInt(btn.getAttribute('data-page'));
+          if (!isNaN(p) && p >= 1 && p <= totalPages) {
+            state.wordGridPage = p;
+            renderWordGrid();
+          }
+        });
+      });
     }
 
     // Attach card click handlers
@@ -3182,14 +3231,6 @@
         }
         renderWordGrid();
         DOM.searchInput.focus();
-      });
-    }
-
-    // Word grid "Load More" button
-    if (DOM.btnLoadMoreWords) {
-      DOM.btnLoadMoreWords.addEventListener('click', () => {
-        state.wordGridVisibleCount += WORD_GRID_PAGE_STEP;
-        renderWordGrid();
       });
     }
 
