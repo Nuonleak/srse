@@ -65,11 +65,11 @@
     <div class="h-[3px] w-full bg-gradient-to-r from-blue-600 via-indigo-600 to-amber-400"></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
+      <div class="flex flex-wrap items-center justify-between gap-2 h-16 sm:h-20">
         
         <!-- Logo & Title -->
-        <a href="#" id="nav-logo" class="flex items-center gap-3.5 group cursor-pointer focus:outline-none shrink-0">
-          <div class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-blue-700 via-indigo-600 to-blue-500 text-white flex items-center justify-center shadow-md shadow-blue-500/25 group-hover:scale-105 group-hover:shadow-blue-500/40 transition-all duration-200">
+        <a href="#" id="nav-logo" class="flex items-center gap-3.5 group cursor-pointer focus:outline-none shrink-0 min-w-0">
+          <div class="relative w-9 h-9 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-blue-700 via-indigo-600 to-blue-500 text-white flex items-center justify-center shadow-md shadow-blue-500/25 group-hover:scale-105 group-hover:shadow-blue-500/40 transition-all duration-200">
             <!-- Glow effect -->
             <div class="absolute inset-0 rounded-2xl bg-blue-400/20 blur-xs pointer-events-none"></div>
             <!-- Sign Language Hand Graphic -->
@@ -78,10 +78,10 @@
             </svg>
           </div>
           <div class="flex flex-col">
-            <h1 class="hero-title font-heading-dynamic font-koulen text-lg sm:text-xl lg:text-2xl text-blue-950 group-hover:text-blue-700 transition-colors leading-tight tracking-wide">
+            <h1 class="hero-title font-heading-dynamic font-koulen text-base sm:text-xl lg:text-2xl text-blue-950 group-hover:text-blue-700 transition-colors leading-tight tracking-wide">
               វចនានុក្រមភាសាសញ្ញាកម្ពុជា
             </h1>
-            <span class="text-[11px] sm:text-xs text-slate-500 font-latin font-medium tracking-wide">
+            <span class="hidden sm:inline text-[11px] sm:text-xs text-slate-500 font-latin font-medium tracking-wide">
               Cambodian Sign Language Dictionary (CSL)
             </span>
           </div>
@@ -1187,7 +1187,7 @@
   </footer>
 
   <!-- Toast Notification (ការជូនដំណឹងជោគជ័យ) -->
-  <div id="csl-toast" class="hidden fixed bottom-6 right-6 z-[70] px-5 py-3.5 rounded-2xl bg-slate-900/95 text-white shadow-2xl border border-slate-700 backdrop-blur-md flex items-center gap-3 transition-all duration-300 transform translate-y-4 opacity-0">
+  <div id="csl-toast" class="hidden fixed bottom-24 right-6 z-[70] px-5 py-3.5 rounded-2xl bg-slate-900/95 text-white shadow-2xl border border-slate-700 backdrop-blur-md flex items-center gap-3 transition-all duration-300 transform translate-y-4 opacity-0">
     <div class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-lg shrink-0">
       <span id="toast-icon">✓</span>
     </div>
@@ -1237,7 +1237,7 @@
   </div>
 
   <!-- Floating Add Word Button (Mobile + Desktop) -->
-  <button id="btn-fab-add-word" onclick="if(window.openAddModal) window.openAddModal()" class="fixed bottom-6 right-6 z-[60] w-14 h-14 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 rounded-full shadow-2xl shadow-blue-500/30 flex items-center justify-center text-white text-2xl hover:scale-110 active:scale-95 transition-all transform">
+  <button id="btn-fab-add-word" onclick="if(window.openAddModal) window.openAddModal()" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[60] w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 rounded-full shadow-2xl shadow-blue-500/30 flex items-center justify-center text-white text-xl sm:text-2xl hover:scale-110 active:scale-95 transition-all transform">
     <span>➕</span>
   </button>
 
